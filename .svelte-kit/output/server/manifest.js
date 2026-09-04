@@ -10,7 +10,7 @@ return {
 	assets: new Set(["images/portrait.jpg"]),
 	mimeTypes: {".jpg":"image/jpeg"},
 	_: {
-		client: {start:"_app/immutable/entry/start.hGgYOXTB.js",app:"_app/immutable/entry/app.CgmMod6A.js",imports:["_app/immutable/entry/start.hGgYOXTB.js","_app/immutable/chunks/FFMbCaQ3.js","_app/immutable/chunks/BQhkSl6N.js","_app/immutable/entry/app.CgmMod6A.js","_app/immutable/chunks/BQhkSl6N.js","_app/immutable/chunks/xihTtKlq.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+		client: {start:"_app/immutable/entry/start.CjvOzNAf.js",app:"_app/immutable/entry/app.BWRR41Gj.js",imports:["_app/immutable/entry/start.CjvOzNAf.js","_app/immutable/chunks/BBsAv2fa.js","_app/immutable/chunks/BQhkSl6N.js","_app/immutable/entry/app.BWRR41Gj.js","_app/immutable/chunks/BQhkSl6N.js","_app/immutable/chunks/xihTtKlq.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 		nodes: [
 			__memo(() => import('./nodes/0.js')),
 			__memo(() => import('./nodes/1.js')),

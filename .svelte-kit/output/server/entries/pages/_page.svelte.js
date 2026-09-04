@@ -596,7 +596,7 @@ var experience = [{
 	title: "Software Engineer",
 	dates: "Feb 2024 — Present",
 	location: "Dhaka",
-	description: "Frontend lead on the Reporting feature area — built three new report types (Snapshot, Journey, and Stage History) from scratch. Also shipping the Outcomes feature for tracking strategic goals, and picking up Kotlin backend work as needed.",
+	description: "Built and shipped three new report types (Snapshot, Journey, and Stage History) in the Reporting app. Designed and shipped a UI revamp for the Outcomes app — cleaner navigation, search, and a less cluttered layout. Also handle Kotlin backend work across products.",
 	tags: [
 		"React",
 		"TypeScript",
@@ -655,7 +655,7 @@ var work = [
 		title: "IdeaScale Reporting",
 		subtitle: "Feature area · IdeaScale",
 		iconKey: "report-analytics",
-		narrative: ["Owned the Reporting feature area through 2026, building three new report types — Snapshot, Journey, and Stage History — from scratch. Each involved designing the configuration UI, wiring up data fetching, and shipping iterative improvements based on team and user feedback.", "Also upgraded the build toolchain to Vite 8, removed Reactstrap in favor of custom components, centralized API error handling across the app, and migrated the icon system — reducing maintenance burden across the codebase."],
+		narrative: ["Owned the Reporting feature area through 2026, building three new report types — Snapshot, Journey, and Stage History — from scratch. Each involved designing the configuration UI, wiring up data fetching, and shipping iterative improvements based on team and user feedback.", "Also upgraded the build toolchain to Vite 8, removed Reactstrap in favor of custom components, centralized API error handling across the app, and migrated the icon system — reducing maintenance burden across the codebase. Teams now have purpose-built views — snapshot comparisons, idea journey flows, and stage history breakdowns — that didn't exist in the product before."],
 		tech: [
 			"React",
 			"TypeScript",
@@ -720,8 +720,7 @@ var skills = [
 			"Node.js",
 			"Express",
 			"PostgreSQL",
-			"SQL",
-			"Go (learning)"
+			"SQL"
 		]
 	},
 	{
