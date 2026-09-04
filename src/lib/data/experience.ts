@@ -12,18 +12,18 @@ export const experience: ExperienceEntry[] = [
 		company: 'IdeaScale',
 		title: 'Software Engineer',
 		dates: 'Feb 2024 — Present',
-		location: 'Dhaka, Bangladesh',
+		location: 'Dhaka',
 		description:
-			'I work across product, frontend architecture, and implementation to ship reliable collaboration experiences at scale, with a focus on performance and accessible UI patterns.',
-		tags: ['React', 'TypeScript', 'UX', 'Performance', 'Accessibility']
+			'Major contributor to the Reporting app — helped build three new report types (Snapshot, Journey, and Stage History) from scratch. Also proposed and prototyped a UI revamp of the Outcomes app — cleaner navigation, search, and a less cluttered layout — and demoed it to the team. Pick up Kotlin backend work as needed.',
+		tags: ['React', 'TypeScript', 'React Query', 'Vite', 'Kotlin · Micronaut']
 	},
 	{
 		company: 'Prolific InfoTech',
 		title: 'Front-end Developer',
 		dates: 'Dec 2021 — Jan 2024',
-		location: 'Dhaka, Bangladesh',
+		location: 'Dhaka',
 		description:
-			'Built customer-facing application interfaces, contributed to no-code product workflows, and improved the developer experience for dashboard-heavy systems and configurable UI features.',
-		tags: ['React', 'Redux', 'REST', 'Components', 'UI Systems']
+			'Worked on three products: a no-code website builder, an e-commerce storefront and an internal ticket system. Also spent a good chunk of time mentoring interns on HTML, CSS and JavaScript.',
+		tags: ['React', 'Next.js', 'Redux Toolkit', 'Jest · RTL']
 	}
 ];

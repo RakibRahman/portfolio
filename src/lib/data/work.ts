@@ -1,8 +1,11 @@
+export type Metric = { value: string; label: string };
+
 export type WorkCase = {
 	title: string;
-	context: string;
-	contribution: string;
-	outcome: string;
+	subtitle: string;
+	iconKey: string;
+	narrative: string[];
+	metrics?: Metric[];
 	tech: string[];
 	link?: string;
 };
@@ -10,42 +13,51 @@ export type WorkCase = {
 export const work: WorkCase[] = [
 	{
 		title: 'IdeaScale Whiteboard',
-		context: 'Collaborative product planning canvas for teams working through complex workflows and idea generation.',
-		contribution:
-			'Improved the frontend structure and interaction model for a large shared canvas, focusing on responsiveness, performance, and accessibility in high-frequency editing flows.',
-		outcome:
-			'Worked on reducing frontend overhead and improving usability while preserving collaborative interactions across dense boards and repeated state updates.',
-		tech: ['React', 'TypeScript', 'Performance', 'Accessibility'],
+		subtitle: 'Collaborative canvas · IdeaScale',
+		iconKey: 'layout-board',
+		narrative: [
+			"Boards got sluggish once there were a few thousand elements on them, and a 3.9 MB bundle made the first load rough. I spent a while profiling, reworked selection and dragging so they stop doing full-tree work, then split the bundle by route and feature.",
+			"I also built the frontend API layer with React Query caching, a drag-and-drop task manager module, and a handful of shared components and hooks the team still uses."
+		],
+		metrics: [
+			{ value: '3.9 MB → 1 MB', label: 'Bundle, via code splitting' },
+			{ value: '−54%', label: 'Selection time on large boards' },
+			{ value: '+25%', label: 'LCP, CLS and INP scores' },
+			{ value: 'Passed', label: 'IBM accessibility check' }
+		],
+		tech: ['React', 'TypeScript', 'React Query', 'Performance'],
+		link: 'https://ideascale.com'
+	},
+	{
+		title: 'IdeaScale Reporting',
+		subtitle: 'Feature area · IdeaScale',
+		iconKey: 'report-analytics',
+		narrative: [
+			"Owned the Reporting feature area through 2026, building three new report types — Snapshot, Journey, and Stage History — from scratch. Each involved designing the configuration UI, wiring up data fetching, and shipping iterative improvements based on team and user feedback.",
+			"Also upgraded the build toolchain to Vite 8, removed Reactstrap in favor of custom components, centralized API error handling across the app, and migrated the icon system — reducing maintenance burden across the codebase."
+		],
+		tech: ['React', 'TypeScript', 'React Query', 'Vite'],
 		link: 'https://ideascale.com'
 	},
 	{
 		title: 'Prolific Cloud',
-		context: 'No-code website building product with configurable blocks and drag-and-drop composition.',
-		contribution:
-			'Shaped reusable UI primitives and state patterns that made rich builder interactions more predictable for both users and developers.',
-		outcome:
-			'Helped deliver a more maintainable builder experience with clearer component boundaries and smoother editing workflows.',
-		tech: ['React', 'Redux', 'State Management', 'UI Architecture'],
-		link: 'https://www.prolific.com'
+		subtitle: 'No-code website builder · Prolific InfoTech',
+		iconKey: 'drag-drop',
+		narrative: [
+			"Users kept asking for blocks the builder didn't ship with. I built six of them: an image gallery, a carousel, an HTML/CSS/JS editor, an icon library and a couple more, each configurable from the builder panel.",
+			"Drag and drop was the messy part — nested blocks, reordering, undo. Moving all of that state into Redux made the interactions predictable and the editor noticeably less janky."
+		],
+		tech: ['React', 'Redux', 'SEO']
 	},
 	{
 		title: 'Gift Your Town',
-		context: 'E-commerce storefront migration and storefront experience optimization for local gifting commerce.',
-		contribution:
-			'Contributed to replatforming the storefront experience with a stronger frontend foundation and cleaner data integrations.',
-		outcome:
-			'Supported the migration to a more scalable frontend stack while maintaining storefront reliability and faster iteration cycles.',
-		tech: ['Next.js', 'REST', 'E-commerce', 'Frontend'],
+		subtitle: 'E-commerce · Prolific InfoTech',
+		iconKey: 'shopping-cart',
+		narrative: [
+			"A client-rendered React storefront that search engines struggled with and shoppers waited on. We moved it to Next.js piece by piece — routes first and then data fetching — so nobody had to stop shipping while it happened.",
+			"Wired up 20+ REST endpoints with Axios alongside the backend team, and kept fixing bugs and adding features the whole way through."
+		],
+		tech: ['Next.js', 'React', 'Axios'],
 		link: 'https://giftyourtown.com'
-	},
-	{
-		title: 'Ticket Management System',
-		context: 'Operational dashboard and internal workflow tooling for monitoring issues, service health, and reporting.',
-		contribution:
-			'Built dashboards and reporting surfaces using data-rich interactions, caching strategies, and tests that improved confidence for repeated workflows.',
-		outcome:
-			'Improved visibility into operational workflows and supported a more reliable experience for team decision-making.',
-		tech: ['Charts', 'Caching', 'Testing', 'Dashboarding'],
-		link: undefined
 	}
 ];
