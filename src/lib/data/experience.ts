@@ -14,7 +14,7 @@ export const experience: ExperienceEntry[] = [
 		dates: 'Feb 2024 — Present',
 		location: 'Dhaka',
 		description:
-			'Major contributor to the Reporting app — helped build three new report types (Snapshot, Journey, and Stage History) from scratch. Also proposed and prototyped a UI revamp of the Outcomes app — cleaner navigation, search, and a less cluttered layout — and demoed it to the team. Pick up Kotlin backend work as needed.',
+			'Built and shipped three new report types (Snapshot, Journey, and Stage History) in the Reporting app. Designed and shipped a UI revamp for the Outcomes app — cleaner navigation, search, and a less cluttered layout. Also handle Kotlin backend work across products.',
 		tags: ['React', 'TypeScript', 'React Query', 'Vite', 'Kotlin · Micronaut']
 	},
 	{

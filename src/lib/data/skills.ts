@@ -14,7 +14,7 @@ export const skills: SkillGroup[] = [
 	},
 	{
 		label: 'Backend',
-		items: ['Kotlin', 'Micronaut', 'Node.js', 'Express', 'PostgreSQL', 'SQL', 'Go (learning)']
+		items: ['Kotlin', 'Micronaut', 'Node.js', 'Express', 'PostgreSQL', 'SQL']
 	},
 	{
 		label: 'Styling, testing, and tools',

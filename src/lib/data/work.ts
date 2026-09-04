@@ -34,7 +34,7 @@ export const work: WorkCase[] = [
 		iconKey: 'report-analytics',
 		narrative: [
 			"Owned the Reporting feature area through 2026, building three new report types — Snapshot, Journey, and Stage History — from scratch. Each involved designing the configuration UI, wiring up data fetching, and shipping iterative improvements based on team and user feedback.",
-			"Also upgraded the build toolchain to Vite 8, removed Reactstrap in favor of custom components, centralized API error handling across the app, and migrated the icon system — reducing maintenance burden across the codebase."
+			"Also upgraded the build toolchain to Vite 8, removed Reactstrap in favor of custom components, centralized API error handling across the app, and migrated the icon system — reducing maintenance burden across the codebase. Teams now have purpose-built views — snapshot comparisons, idea journey flows, and stage history breakdowns — that didn't exist in the product before."
 		],
 		tech: ['React', 'TypeScript', 'React Query', 'Vite'],
 		link: 'https://ideascale.com'
