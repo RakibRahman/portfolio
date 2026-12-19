@@ -1,6 +1,13 @@
 <script lang="ts">
 	import { identity } from '$lib/data/identity';
-	import { IconMail, IconBrandGithub, IconBrandLinkedin, IconPencil, IconPointFilled } from '@tabler/icons-svelte';
+	import {
+		IconMail,
+		IconBrandGithub,
+		IconBrandLinkedin,
+		IconArrowDown,
+		IconDownload,
+		IconPointFilled
+	} from '@tabler/icons-svelte';
 </script>
 
 <section class="hero" id="top">
@@ -9,17 +16,27 @@
 			<IconPointFilled size={13} />
 			Open to new work
 		</span>
-		<h1>{identity.name}</h1>
+		<div class="heading">
+			<h1>{identity.name}</h1>
+			<p class="role">{identity.role}</p>
+		</div>
 		<p class="summary">
-			I'm a software engineer in Dhaka. For about five years I've been building web apps in React
-			and TypeScript, mostly the kind where performance and accessibility actually matter. These days
-			I write Kotlin on the server too, I'm learning Go in my own time, and Claude Code and Codex
-			handle a fair bit of the grunt work.
+			I build data-intensive web applications and AI-powered workflows, combining five years of
+			React/TypeScript product development with backend contributions in Kotlin and PostgreSQL. My
+			work spans analytics platforms, business impact tracking, and collaborative canvases.
 		</p>
 		<div class="profile-links">
-			<a href={`mailto:${identity.email}`} class="link-filled">
+			<a href="#work" class="link-filled">
+				<IconArrowDown size={15} />
+				View work
+			</a>
+			<a href={identity.resume} download="Rakibur_Rahman_Talukder_CV.pdf" class="link-outlined">
+				<IconDownload size={15} />
+				Download CV
+			</a>
+			<a href={`mailto:${identity.email}`} class="link-outlined">
 				<IconMail size={15} />
-				{identity.email}
+				Email
 			</a>
 			<a href={identity.github} target="_blank" rel="noreferrer" class="link-outlined">
 				<IconBrandGithub size={15} />
@@ -28,10 +45,6 @@
 			<a href={identity.linkedin} target="_blank" rel="noreferrer" class="link-outlined">
 				<IconBrandLinkedin size={15} />
 				LinkedIn
-			</a>
-			<a href={identity.devto} target="_blank" rel="noreferrer" class="link-outlined">
-				<IconPencil size={15} />
-				Writing
 			</a>
 		</div>
 	</div>
@@ -73,6 +86,17 @@
 		letter-spacing: -0.022em;
 		max-width: 15ch;
 		text-wrap: pretty;
+	}
+	.heading {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.role {
+		margin: 0;
+		font-size: 18px;
+		font-weight: 500;
+		color: var(--color-accent);
 	}
 	.summary {
 		margin: 0;

@@ -6,7 +6,7 @@
 		{ label: 'Experience', href: '#experience' },
 		{ label: 'Work', href: '#work' },
 		{ label: 'Skills', href: '#skills' },
-		{ label: 'Open source', href: '#open-source' }
+		{ label: 'Projects', href: '#projects' }
 	];
 </script>
 

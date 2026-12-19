@@ -1,6 +1,6 @@
 export const identity = {
 	name: 'Md. Rakibur Rahman Talukder',
-	role: 'Software engineer',
+	role: 'Software Engineer',
 	location: 'Dhaka, Bangladesh',
 	email: 'md.rr.talukder@gmail.com',
 	github: 'https://github.com/RakibRahman',

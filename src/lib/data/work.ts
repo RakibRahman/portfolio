@@ -5,59 +5,98 @@ export type WorkCase = {
 	subtitle: string;
 	iconKey: string;
 	narrative: string[];
+	metricsHeading?: string;
 	metrics?: Metric[];
 	tech: string[];
 	link?: string;
 };
 
+export type EarlierWork = {
+	title: string;
+	subtitle: string;
+	description: string;
+	link?: string;
+};
+
 export const work: WorkCase[] = [
+	{
+		title: 'Reporting V2',
+		subtitle: 'Self-service analytics · IdeaScale',
+		iconKey: 'report-analytics',
+		narrative: [
+			'Owned feature development across the report builder, chart rendering, filtering, and data accuracy. Delivered Historical Snapshot, Journey, and Stage History reports with interactive drill-downs, custom-field grouping, and configurable filters.',
+			'Reworked the reporting architecture around a chart-type registry and modular configuration handlers. Centralized API error handling, improved caching, and resolved backend filtering and SQL issues.',
+			'Built an internal feature-usage dashboard tracking datasets, filters, report types, and chart types. Authored the technical specification for AI Insights and guided backend implementation of AI-generated summaries, trends, and patterns to help users understand reports at a glance.'
+		],
+		metricsHeading: 'Engineering impact',
+		metrics: [
+			{ value: '21.2s → 3.5s', label: 'Local build time' },
+			{ value: '59.8s → 6.5s', label: 'CI/CD build time' },
+			{ value: '1 MB → 48 KB', label: 'Initial JavaScript chunk (gzip)' },
+			{ value: '15+', label: 'Filter logic issues resolved, with database-backed regression tests' }
+		],
+		tech: ['React', 'TypeScript', 'Vite', 'Highcharts', 'Kotlin', 'jOOQ', 'PostgreSQL']
+	},
+	{
+		title: 'Outcomes',
+		subtitle: 'Business impact management · IdeaScale',
+		iconKey: 'target',
+		narrative: [
+			'Led the frontend and backend redesign of Themes and Outcomes, bringing them into one experience with hierarchical navigation, URL-based state, and consistent filtering across card and table views.',
+			'Expanded outcome lifecycle management with qualitative outcomes, drafts, check-ins, automatic metric units, and fiscal-year support. Extended gRPC APIs with description search, status counts, and database-backed pagination. Integrated shared Outcomes components across five or more platform applications.',
+			'Designed production system prompts for AI-assisted outcome writing.'
+		],
+		tech: ['React', 'TypeScript', 'React Query', 'Kotlin', 'gRPC', 'PostgreSQL']
+	},
+	{
+		title: 'AI Outcomes Setup',
+		subtitle: 'AI-powered product workflow · IdeaScale',
+		iconKey: 'sparkles',
+		narrative: [
+			'Designed the UI and built a five-stage workflow that transforms workspace ideas into topics, themes, and business outcomes. The workflow uses two LLMs: Nova Pro for idea analysis and a separate model for generating themes and outcomes. Lease guards, retries, chunking, and chunk splitting support processing larger datasets.'
+		],
+		metricsHeading: 'Results from a test run',
+		metrics: [
+			{ value: '~5,700', label: 'Workspace ideas analyzed' },
+			{ value: '~20 / ~40', label: 'Themes / outcomes generated' },
+			{ value: '~$2', label: 'AI cost' }
+		],
+		tech: ['React', 'TypeScript', 'LLM integration', 'Multi-stage workflows', 'Prompt design']
+	},
 	{
 		title: 'IdeaScale Whiteboard',
 		subtitle: 'Collaborative canvas · IdeaScale',
 		iconKey: 'layout-board',
 		narrative: [
-			"Boards got sluggish once there were a few thousand elements on them, and a 3.9 MB bundle made the first load rough. I spent a while profiling, reworked selection and dragging so they stop doing full-tree work, then split the bundle by route and feature.",
-			"I also built the frontend API layer with React Query caching, a drag-and-drop task manager module, and a handful of shared components and hooks the team still uses."
+			'Rebuilt the canvas frontend in React and TypeScript, implementing shape editing, connectors, multi-selection, snapping, and a drag-and-drop task manager. Designed state management and server-cache handling with Zustand and React Query.',
+			'Profiled and optimized interactions on large boards, improved drag and selection responsiveness, and reduced the bundle size through code splitting and lazy loading. Passed IBM accessibility checks.'
 		],
+		metricsHeading: 'Engineering impact',
 		metrics: [
-			{ value: '3.9 MB → 1 MB', label: 'Bundle, via code splitting' },
-			{ value: '−54%', label: 'Selection time on large boards' },
-			{ value: '+25%', label: 'LCP, CLS and INP scores' },
-			{ value: 'Passed', label: 'IBM accessibility check' }
+			{ value: '8s → 0.5s', label: 'Shape-selection time on boards with 3,500+ shapes' },
+			{ value: '3.9 MB → 1 MB', label: 'Bundle size (74% reduction)' }
 		],
-		tech: ['React', 'TypeScript', 'React Query', 'Performance'],
-		link: 'https://ideascale.com'
-	},
-	{
-		title: 'IdeaScale Reporting',
-		subtitle: 'Feature area · IdeaScale',
-		iconKey: 'report-analytics',
-		narrative: [
-			"Owned the Reporting feature area through 2026, building three new report types — Snapshot, Journey, and Stage History — from scratch. Each involved designing the configuration UI, wiring up data fetching, and shipping iterative improvements based on team and user feedback.",
-			"Also upgraded the build toolchain to Vite 8, removed Reactstrap in favor of custom components, centralized API error handling across the app, and migrated the icon system — reducing maintenance burden across the codebase. Teams now have purpose-built views — snapshot comparisons, idea journey flows, and stage history breakdowns — that didn't exist in the product before."
-		],
-		tech: ['React', 'TypeScript', 'React Query', 'Vite'],
-		link: 'https://ideascale.com'
-	},
+		tech: ['React', 'TypeScript', 'Konva', 'Zustand', 'React Query', 'Performance profiling']
+	}
+];
+
+export const earlierWork: EarlierWork[] = [
 	{
 		title: 'Prolific Cloud',
-		subtitle: 'No-code website builder · Prolific InfoTech',
-		iconKey: 'drag-drop',
-		narrative: [
-			"Users kept asking for blocks the builder didn't ship with. I built six of them: an image gallery, a carousel, an HTML/CSS/JS editor, an icon library and a couple more, each configurable from the builder panel.",
-			"Drag and drop was the messy part — nested blocks, reordering, undo. Moving all of that state into Redux made the interactions predictable and the editor noticeably less janky."
-		],
-		tech: ['React', 'Redux', 'SEO']
+		subtitle: 'No-code website builder',
+		description:
+			'Built six or more reusable, configurable editor components and improved complex drag-and-drop state handling with Redux.'
 	},
 	{
 		title: 'Gift Your Town',
-		subtitle: 'E-commerce · Prolific InfoTech',
-		iconKey: 'shopping-cart',
-		narrative: [
-			"A client-rendered React storefront that search engines struggled with and shoppers waited on. We moved it to Next.js piece by piece — routes first and then data fetching — so nobody had to stop shipping while it happened.",
-			"Wired up 20+ REST endpoints with Axios alongside the backend team, and kept fixing bugs and adding features the whole way through."
-		],
-		tech: ['Next.js', 'React', 'Axios'],
+		subtitle: 'E-commerce',
+		description: 'Migrated the React storefront to Next.js and integrated more than 20 REST APIs.',
 		link: 'https://giftyourtown.com'
+	},
+	{
+		title: 'Ticket management system',
+		subtitle: 'Internal analytics',
+		description:
+			'Built a dashboard with four chart types, reduced API calls by approximately 10% using React Query, and added Jest and React Testing Library tests.'
 	}
 ];

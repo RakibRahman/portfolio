@@ -2,7 +2,7 @@ import { At as fallback, C as attr, a as ensure_array_like, c as rest_props, d a
 //#region src/lib/data/identity.ts
 var identity = {
 	name: "Md. Rakibur Rahman Talukder",
-	role: "Software engineer",
+	role: "Software Engineer",
 	location: "Dhaka, Bangladesh",
 	email: "md.rr.talukder@gmail.com",
 	github: "https://github.com/RakibRahman",
@@ -83,6 +83,31 @@ function Icon($$renderer, $$props) {
 			iconNode
 		});
 	});
+}
+//#endregion
+//#region node_modules/@tabler/icons-svelte/dist/icons/arrow-down.svelte
+function Arrow_down($$renderer, $$props) {
+	const $$sanitized_props = sanitize_props($$props);
+	Icon($$renderer, spread_props([
+		{
+			type: "outline",
+			name: "arrow-down"
+		},
+		$$sanitized_props,
+		{
+			iconNode: [
+				["path", { "d": "M12 5l0 14" }],
+				["path", { "d": "M18 13l-6 6" }],
+				["path", { "d": "M6 13l6 6" }]
+			],
+			children: ($$renderer) => {
+				$$renderer.push(`<!--[-->`);
+				slot($$renderer, $$props, "default", {}, null);
+				$$renderer.push(`<!--]-->`);
+			},
+			$$slots: { default: true }
+		}
+	]));
 }
 //#endregion
 //#region node_modules/@tabler/icons-svelte/dist/icons/article.svelte
@@ -214,6 +239,31 @@ function Code($$renderer, $$props) {
 	]));
 }
 //#endregion
+//#region node_modules/@tabler/icons-svelte/dist/icons/download.svelte
+function Download($$renderer, $$props) {
+	const $$sanitized_props = sanitize_props($$props);
+	Icon($$renderer, spread_props([
+		{
+			type: "outline",
+			name: "download"
+		},
+		$$sanitized_props,
+		{
+			iconNode: [
+				["path", { "d": "M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" }],
+				["path", { "d": "M7 11l5 5l5 -5" }],
+				["path", { "d": "M12 4l0 12" }]
+			],
+			children: ($$renderer) => {
+				$$renderer.push(`<!--[-->`);
+				slot($$renderer, $$props, "default", {}, null);
+				$$renderer.push(`<!--]-->`);
+			},
+			$$slots: { default: true }
+		}
+	]));
+}
+//#endregion
 //#region node_modules/@tabler/icons-svelte/dist/icons/drag-drop.svelte
 function Drag_drop($$renderer, $$props) {
 	const $$sanitized_props = sanitize_props($$props);
@@ -292,27 +342,6 @@ function Mail($$renderer, $$props) {
 	]));
 }
 //#endregion
-//#region node_modules/@tabler/icons-svelte/dist/icons/pencil.svelte
-function Pencil($$renderer, $$props) {
-	const $$sanitized_props = sanitize_props($$props);
-	Icon($$renderer, spread_props([
-		{
-			type: "outline",
-			name: "pencil"
-		},
-		$$sanitized_props,
-		{
-			iconNode: [["path", { "d": "M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" }], ["path", { "d": "M13.5 6.5l4 4" }]],
-			children: ($$renderer) => {
-				$$renderer.push(`<!--[-->`);
-				slot($$renderer, $$props, "default", {}, null);
-				$$renderer.push(`<!--]-->`);
-			},
-			$$slots: { default: true }
-		}
-	]));
-}
-//#endregion
 //#region node_modules/@tabler/icons-svelte/dist/icons/report-analytics.svelte
 function Report_analytics($$renderer, $$props) {
 	const $$sanitized_props = sanitize_props($$props);
@@ -355,6 +384,52 @@ function Shopping_cart($$renderer, $$props) {
 				["path", { "d": "M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" }],
 				["path", { "d": "M17 17h-11v-14h-2" }],
 				["path", { "d": "M6 5l14 1l-1 7h-13" }]
+			],
+			children: ($$renderer) => {
+				$$renderer.push(`<!--[-->`);
+				slot($$renderer, $$props, "default", {}, null);
+				$$renderer.push(`<!--]-->`);
+			},
+			$$slots: { default: true }
+		}
+	]));
+}
+//#endregion
+//#region node_modules/@tabler/icons-svelte/dist/icons/sparkles.svelte
+function Sparkles($$renderer, $$props) {
+	const $$sanitized_props = sanitize_props($$props);
+	Icon($$renderer, spread_props([
+		{
+			type: "outline",
+			name: "sparkles"
+		},
+		$$sanitized_props,
+		{
+			iconNode: [["path", { "d": "M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6" }]],
+			children: ($$renderer) => {
+				$$renderer.push(`<!--[-->`);
+				slot($$renderer, $$props, "default", {}, null);
+				$$renderer.push(`<!--]-->`);
+			},
+			$$slots: { default: true }
+		}
+	]));
+}
+//#endregion
+//#region node_modules/@tabler/icons-svelte/dist/icons/target.svelte
+function Target($$renderer, $$props) {
+	const $$sanitized_props = sanitize_props($$props);
+	Icon($$renderer, spread_props([
+		{
+			type: "outline",
+			name: "target"
+		},
+		$$sanitized_props,
+		{
+			iconNode: [
+				["path", { "d": "M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" }],
+				["path", { "d": "M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" }],
+				["path", { "d": "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" }]
 			],
 			children: ($$renderer) => {
 				$$renderer.push(`<!--[-->`);
@@ -429,8 +504,8 @@ function Nav($$renderer, $$props) {
 				href: "#skills"
 			},
 			{
-				label: "Open source",
-				href: "#open-source"
+				label: "Projects",
+				href: "#projects"
 			}
 		];
 		$$renderer.push(`<header class="site-header svelte-1h32yp1"><div class="inner container svelte-1h32yp1"><a class="brand svelte-1h32yp1" href="#top" aria-label="Back to top"><span class="brand-icon svelte-1h32yp1" aria-hidden="true">`);
@@ -450,18 +525,19 @@ function Hero($$renderer, $$props) {
 	$$renderer.component(($$renderer) => {
 		$$renderer.push(`<section class="hero svelte-1q37ri0" id="top"><div class="text-wrap svelte-1q37ri0"><span class="availability svelte-1q37ri0">`);
 		Point_filled($$renderer, { size: 13 });
-		$$renderer.push(`<!----> Open to new work</span> <h1 class="svelte-1q37ri0">${escape_html(identity.name)}</h1> <p class="summary svelte-1q37ri0">I'm a software engineer in Dhaka. For about five years I've been building web apps in React
-			and TypeScript, mostly the kind where performance and accessibility actually matter. These days
-			I write Kotlin on the server too, I'm learning Go in my own time, and Claude Code and Codex
-			handle a fair bit of the grunt work.</p> <div class="profile-links svelte-1q37ri0"><a${attr("href", `mailto:${identity.email}`)} class="link-filled svelte-1q37ri0">`);
+		$$renderer.push(`<!----> Open to new work</span> <div class="heading svelte-1q37ri0"><h1 class="svelte-1q37ri0">${escape_html(identity.name)}</h1> <p class="role svelte-1q37ri0">${escape_html(identity.role)}</p></div> <p class="summary svelte-1q37ri0">I build data-intensive web applications and AI-powered workflows, combining five years of
+			React/TypeScript product development with backend contributions in Kotlin and PostgreSQL. My
+			work spans analytics platforms, business impact tracking, and collaborative canvases.</p> <div class="profile-links svelte-1q37ri0"><a href="#work" class="link-filled svelte-1q37ri0">`);
+		Arrow_down($$renderer, { size: 15 });
+		$$renderer.push(`<!----> View work</a> <a${attr("href", identity.resume)} download="Rakibur_Rahman_Talukder_CV.pdf" class="link-outlined svelte-1q37ri0">`);
+		Download($$renderer, { size: 15 });
+		$$renderer.push(`<!----> Download CV</a> <a${attr("href", `mailto:${identity.email}`)} class="link-outlined svelte-1q37ri0">`);
 		Mail($$renderer, { size: 15 });
-		$$renderer.push(`<!----> ${escape_html(identity.email)}</a> <a${attr("href", identity.github)} target="_blank" rel="noreferrer" class="link-outlined svelte-1q37ri0">`);
+		$$renderer.push(`<!----> Email</a> <a${attr("href", identity.github)} target="_blank" rel="noreferrer" class="link-outlined svelte-1q37ri0">`);
 		Brand_github($$renderer, { size: 15 });
 		$$renderer.push(`<!----> GitHub</a> <a${attr("href", identity.linkedin)} target="_blank" rel="noreferrer" class="link-outlined svelte-1q37ri0">`);
 		Brand_linkedin($$renderer, { size: 15 });
-		$$renderer.push(`<!----> LinkedIn</a> <a${attr("href", identity.devto)} target="_blank" rel="noreferrer" class="link-outlined svelte-1q37ri0">`);
-		Pencil($$renderer, { size: 15 });
-		$$renderer.push(`<!----> Writing</a></div></div> <div class="portrait-wrap svelte-1q37ri0"><img src="/images/portrait.jpg" alt="Portrait of Md. Rakibur Rahman Talukder" class="svelte-1q37ri0"/></div></section>`);
+		$$renderer.push(`<!----> LinkedIn</a></div></div> <div class="portrait-wrap svelte-1q37ri0"><img src="/images/portrait.jpg" alt="Portrait of Md. Rakibur Rahman Talukder" class="svelte-1q37ri0"/></div></section>`);
 	});
 }
 //#endregion
@@ -504,7 +580,9 @@ function CaseCard($$renderer, $$props) {
 			"layout-board": Layout_board,
 			"drag-drop": Drag_drop,
 			"shopping-cart": Shopping_cart,
-			"report-analytics": Report_analytics
+			"report-analytics": Report_analytics,
+			target: Target,
+			sparkles: Sparkles
 		};
 		const Icon = derived(() => iconMap[item.iconKey] ?? Layout_board);
 		$$renderer.push(`<article class="case-card svelte-3pufga"><div class="card-top svelte-3pufga"><div class="title-block svelte-3pufga"><h3 class="svelte-3pufga">${escape_html(item.title)}</h3> <span class="subtitle svelte-3pufga">${escape_html(item.subtitle)}</span></div> <span class="icon-badge svelte-3pufga" aria-hidden="true">`);
@@ -524,7 +602,10 @@ function CaseCard($$renderer, $$props) {
 		}
 		$$renderer.push(`<!--]--> `);
 		if (item.metrics) {
-			$$renderer.push(`<!--[0--><div class="metrics-grid svelte-3pufga"><!--[-->`);
+			$$renderer.push("<!--[0-->");
+			if (item.metricsHeading) $$renderer.push(`<!--[0--><h4 class="metrics-heading svelte-3pufga">${escape_html(item.metricsHeading)}</h4>`);
+			else $$renderer.push("<!--[-1-->");
+			$$renderer.push(`<!--]--> <div class="metrics-grid svelte-3pufga"><!--[-->`);
 			const each_array_1 = ensure_array_like(item.metrics);
 			for (let $$index_1 = 0, $$length = each_array_1.length; $$index_1 < $$length; $$index_1++) {
 				let m = each_array_1[$$index_1];
@@ -594,22 +675,22 @@ function Footer($$renderer, $$props) {
 var experience = [{
 	company: "IdeaScale",
 	title: "Software Engineer",
-	dates: "Feb 2024 — Present",
-	location: "Dhaka",
-	description: "Built and shipped three new report types (Snapshot, Journey, and Stage History) in the Reporting app. Designed and shipped a UI revamp for the Outcomes app — cleaner navigation, search, and a less cluttered layout. Also handle Kotlin backend work across products.",
+	dates: "February 2024 – Present",
+	location: "Dhaka, Bangladesh",
+	description: "Owned the end-to-end development of most Reporting V2 and Outcomes features, from requirements and technical planning through implementation and delivery. Contributed to frontend architecture, backend APIs, AI integration, performance optimization, and data accuracy. Previously worked extensively on the collaborative Whiteboard platform.",
 	tags: [
 		"React",
 		"TypeScript",
-		"React Query",
-		"Vite",
-		"Kotlin · Micronaut"
+		"Kotlin",
+		"PostgreSQL",
+		"LLM integration"
 	]
 }, {
 	company: "Prolific InfoTech",
-	title: "Front-end Developer",
-	dates: "Dec 2021 — Jan 2024",
-	location: "Dhaka",
-	description: "Worked on three products: a no-code website builder, an e-commerce storefront and an internal ticket system. Also spent a good chunk of time mentoring interns on HTML, CSS and JavaScript.",
+	title: "Frontend Developer",
+	dates: "December 2021 – January 2024",
+	location: "Dhaka, Bangladesh",
+	description: "Developed a no-code website builder, migrated an e-commerce storefront to Next.js, and built analytics dashboards for an internal ticket management system.",
 	tags: [
 		"React",
 		"Next.js",
@@ -621,71 +702,128 @@ var experience = [{
 //#region src/lib/data/work.ts
 var work = [
 	{
-		title: "IdeaScale Whiteboard",
-		subtitle: "Collaborative canvas · IdeaScale",
-		iconKey: "layout-board",
-		narrative: ["Boards got sluggish once there were a few thousand elements on them, and a 3.9 MB bundle made the first load rough. I spent a while profiling, reworked selection and dragging so they stop doing full-tree work, then split the bundle by route and feature.", "I also built the frontend API layer with React Query caching, a drag-and-drop task manager module, and a handful of shared components and hooks the team still uses."],
+		title: "Reporting V2",
+		subtitle: "Self-service analytics · IdeaScale",
+		iconKey: "report-analytics",
+		narrative: [
+			"Owned feature development across the report builder, chart rendering, filtering, and data accuracy. Delivered Historical Snapshot, Journey, and Stage History reports with interactive drill-downs, custom-field grouping, and configurable filters.",
+			"Reworked the reporting architecture around a chart-type registry and modular configuration handlers. Centralized API error handling, improved caching, and resolved backend filtering and SQL issues.",
+			"Built an internal feature-usage dashboard tracking datasets, filters, report types, and chart types. Authored the technical specification for AI Insights and guided backend implementation of AI-generated summaries, trends, and patterns to help users understand reports at a glance."
+		],
+		metricsHeading: "Engineering impact",
 		metrics: [
 			{
-				value: "3.9 MB → 1 MB",
-				label: "Bundle, via code splitting"
+				value: "21.2s → 3.5s",
+				label: "Local build time"
 			},
 			{
-				value: "−54%",
-				label: "Selection time on large boards"
+				value: "59.8s → 6.5s",
+				label: "CI/CD build time"
 			},
 			{
-				value: "+25%",
-				label: "LCP, CLS and INP scores"
+				value: "1 MB → 48 KB",
+				label: "Initial JavaScript chunk (gzip)"
 			},
 			{
-				value: "Passed",
-				label: "IBM accessibility check"
+				value: "15+",
+				label: "Filter logic issues resolved, with database-backed regression tests"
 			}
 		],
 		tech: [
 			"React",
 			"TypeScript",
-			"React Query",
-			"Performance"
-		],
-		link: "https://ideascale.com"
+			"Vite",
+			"Highcharts",
+			"Kotlin",
+			"jOOQ",
+			"PostgreSQL"
+		]
 	},
 	{
-		title: "IdeaScale Reporting",
-		subtitle: "Feature area · IdeaScale",
-		iconKey: "report-analytics",
-		narrative: ["Owned the Reporting feature area through 2026, building three new report types — Snapshot, Journey, and Stage History — from scratch. Each involved designing the configuration UI, wiring up data fetching, and shipping iterative improvements based on team and user feedback.", "Also upgraded the build toolchain to Vite 8, removed Reactstrap in favor of custom components, centralized API error handling across the app, and migrated the icon system — reducing maintenance burden across the codebase. Teams now have purpose-built views — snapshot comparisons, idea journey flows, and stage history breakdowns — that didn't exist in the product before."],
+		title: "Outcomes",
+		subtitle: "Business impact management · IdeaScale",
+		iconKey: "target",
+		narrative: [
+			"Led the frontend and backend redesign of Themes and Outcomes, bringing them into one experience with hierarchical navigation, URL-based state, and consistent filtering across card and table views.",
+			"Expanded outcome lifecycle management with qualitative outcomes, drafts, check-ins, automatic metric units, and fiscal-year support. Extended gRPC APIs with description search, status counts, and database-backed pagination. Integrated shared Outcomes components across five or more platform applications.",
+			"Designed production system prompts for AI-assisted outcome writing."
+		],
 		tech: [
 			"React",
 			"TypeScript",
 			"React Query",
-			"Vite"
-		],
-		link: "https://ideascale.com"
-	},
-	{
-		title: "Prolific Cloud",
-		subtitle: "No-code website builder · Prolific InfoTech",
-		iconKey: "drag-drop",
-		narrative: ["Users kept asking for blocks the builder didn't ship with. I built six of them: an image gallery, a carousel, an HTML/CSS/JS editor, an icon library and a couple more, each configurable from the builder panel.", "Drag and drop was the messy part — nested blocks, reordering, undo. Moving all of that state into Redux made the interactions predictable and the editor noticeably less janky."],
-		tech: [
-			"React",
-			"Redux",
-			"SEO"
+			"Kotlin",
+			"gRPC",
+			"PostgreSQL"
 		]
 	},
 	{
-		title: "Gift Your Town",
-		subtitle: "E-commerce · Prolific InfoTech",
-		iconKey: "shopping-cart",
-		narrative: ["A client-rendered React storefront that search engines struggled with and shoppers waited on. We moved it to Next.js piece by piece — routes first and then data fetching — so nobody had to stop shipping while it happened.", "Wired up 20+ REST endpoints with Axios alongside the backend team, and kept fixing bugs and adding features the whole way through."],
-		tech: [
-			"Next.js",
-			"React",
-			"Axios"
+		title: "AI Outcomes Setup",
+		subtitle: "AI-powered product workflow · IdeaScale",
+		iconKey: "sparkles",
+		narrative: ["Designed the UI and built a five-stage workflow that transforms workspace ideas into topics, themes, and business outcomes. The workflow uses two LLMs: Nova Pro for idea analysis and a separate model for generating themes and outcomes. Lease guards, retries, chunking, and chunk splitting support processing larger datasets."],
+		metricsHeading: "Results from a test run",
+		metrics: [
+			{
+				value: "~5,700",
+				label: "Workspace ideas analyzed"
+			},
+			{
+				value: "~20 / ~40",
+				label: "Themes / outcomes generated"
+			},
+			{
+				value: "~$2",
+				label: "AI cost"
+			}
 		],
+		tech: [
+			"React",
+			"TypeScript",
+			"LLM integration",
+			"Multi-stage workflows",
+			"Prompt design"
+		]
+	},
+	{
+		title: "IdeaScale Whiteboard",
+		subtitle: "Collaborative canvas · IdeaScale",
+		iconKey: "layout-board",
+		narrative: ["Rebuilt the canvas frontend in React and TypeScript, implementing shape editing, connectors, multi-selection, snapping, and a drag-and-drop task manager. Designed state management and server-cache handling with Zustand and React Query.", "Profiled and optimized interactions on large boards, improved drag and selection responsiveness, and reduced the bundle size through code splitting and lazy loading. Passed IBM accessibility checks."],
+		metricsHeading: "Engineering impact",
+		metrics: [{
+			value: "8s → 0.5s",
+			label: "Shape-selection time on boards with 3,500+ shapes"
+		}, {
+			value: "3.9 MB → 1 MB",
+			label: "Bundle size (74% reduction)"
+		}],
+		tech: [
+			"React",
+			"TypeScript",
+			"Konva",
+			"Zustand",
+			"React Query",
+			"Performance profiling"
+		]
+	}
+];
+var earlierWork = [
+	{
+		title: "Prolific Cloud",
+		subtitle: "No-code website builder",
+		description: "Built six or more reusable, configurable editor components and improved complex drag-and-drop state handling with Redux."
+	},
+	{
+		title: "Gift Your Town",
+		subtitle: "E-commerce",
+		description: "Migrated the React storefront to Next.js and integrated more than 20 REST APIs.",
 		link: "https://giftyourtown.com"
+	},
+	{
+		title: "Ticket management system",
+		subtitle: "Internal analytics",
+		description: "Built a dashboard with four chart types, reduced API calls by approximately 10% using React Query, and added Jest and React Testing Library tests."
 	}
 ];
 //#endregion
@@ -698,73 +836,68 @@ var skills = [
 			"JavaScript",
 			"React",
 			"Next.js",
-			"HTML",
-			"CSS",
-			"Accessibility"
-		]
-	},
-	{
-		label: "State and data",
-		items: [
-			"Redux Toolkit",
+			"Vite",
 			"Zustand",
 			"React Query",
-			"REST"
+			"Redux Toolkit",
+			"Highcharts",
+			"Konva",
+			"Tailwind CSS",
+			"Sass"
 		]
 	},
 	{
-		label: "Backend",
+		label: "Backend & data",
 		items: [
 			"Kotlin",
 			"Micronaut",
-			"Node.js",
-			"Express",
 			"PostgreSQL",
-			"SQL"
+			"SQL",
+			"jOOQ",
+			"gRPC/Protobuf",
+			"Node.js",
+			"REST APIs",
+			"Go (foundational)"
 		]
 	},
 	{
-		label: "Styling, testing, and tools",
+		label: "AI product engineering",
 		items: [
-			"Tailwind CSS",
-			"Sass",
-			"Chakra UI",
-			"Jest",
-			"RTL",
-			"Turborepo",
-			"Git",
-			"GitHub",
-			"GitLab",
+			"LLM integration",
+			"Prompt design",
+			"Multi-stage workflows",
 			"Claude Code",
 			"Codex"
+		]
+	},
+	{
+		label: "Quality & tooling",
+		items: [
+			"Jest",
+			"React Testing Library",
+			"Accessibility",
+			"Performance profiling",
+			"Git",
+			"Docker",
+			"CI/CD"
 		]
 	}
 ];
 //#endregion
 //#region src/lib/data/links.ts
-var practiceLinks = [
-	{
-		title: "Fincore",
-		description: "A banking API I'm building to get the backend fundamentals down properly. Accounts, ledgers, transfers.",
-		url: "https://github.com/RakibRahman/fincore-api",
-		cta: "View on GitHub →",
-		iconKey: "building-bank"
-	},
-	{
-		title: "Codewars",
-		description: "Katas in JavaScript and TypeScript. A cheap way to stay sharp on algorithms when the day job is mostly UI.",
-		url: "https://www.codewars.com/users/RakibRahman",
-		cta: "View profile →",
-		iconKey: "terminal-2"
-	},
-	{
-		title: "Writing on dev.to",
-		description: "Notes on JavaScript fundamentals, React patterns and SOLID, usually written up after I've had to explain something twice.",
-		url: "https://dev.to/rakibrahman",
-		cta: "Read articles →",
-		iconKey: "article"
-	}
-];
+var practiceLinks = [{
+	title: "Fincore API",
+	description: "A backend learning project focused on banking concepts such as accounts, ledgers, and transfers.",
+	url: "https://github.com/RakibRahman/fincore-api",
+	cta: "View source →",
+	iconKey: "building-bank"
+}, {
+	title: "Technical writing",
+	description: "Notes on JavaScript fundamentals, React patterns, and software design principles.",
+	url: "https://dev.to/rakibrahman",
+	cta: "Read on dev.to →",
+	iconKey: "article"
+}];
 //#endregion
 //#region src/routes/+page.svelte
 function _page($$renderer, $$props) {
@@ -792,7 +925,7 @@ function _page($$renderer, $$props) {
 		Section($$renderer, {
 			id: "work",
 			title: "Selected work",
-			subtitle: "Four projects and what I actually did on them",
+			subtitle: "What I built and the impact it had",
 			children: ($$renderer) => {
 				$$renderer.push(`<div class="case-grid svelte-1uha8ag"><!--[-->`);
 				const each_array_1 = ensure_array_like(work);
@@ -800,20 +933,28 @@ function _page($$renderer, $$props) {
 					let item = each_array_1[$$index_1];
 					CaseCard($$renderer, { item });
 				}
-				$$renderer.push(`<!--]--></div>`);
+				$$renderer.push(`<!--]--></div> <div class="earlier-work svelte-1uha8ag"><h3 class="svelte-1uha8ag">Earlier work</h3> <ul class="svelte-1uha8ag"><!--[-->`);
+				const each_array_2 = ensure_array_like(earlierWork);
+				for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
+					let item = each_array_2[$$index_2];
+					$$renderer.push(`<li class="svelte-1uha8ag"><div class="earlier-head svelte-1uha8ag"><span class="earlier-title svelte-1uha8ag">`);
+					if (item.link) $$renderer.push(`<!--[0--><a${attr("href", item.link)} target="_blank" rel="noreferrer" class="svelte-1uha8ag">${escape_html(item.title)}</a>`);
+					else $$renderer.push(`<!--[-1-->${escape_html(item.title)}`);
+					$$renderer.push(`<!--]--></span> <span class="earlier-subtitle svelte-1uha8ag">${escape_html(item.subtitle)}</span></div> <p class="svelte-1uha8ag">${escape_html(item.description)}</p></li>`);
+				}
+				$$renderer.push(`<!--]--></ul></div>`);
 			},
 			$$slots: { default: true }
 		});
 		$$renderer.push(`<!----> `);
 		Section($$renderer, {
 			id: "skills",
-			title: "Skills",
-			subtitle: "Strongest on the frontend, catching up on the rest",
+			title: "Technical skills",
 			children: ($$renderer) => {
 				$$renderer.push(`<div class="skills-grid svelte-1uha8ag"><!--[-->`);
-				const each_array_2 = ensure_array_like(skills);
-				for (let $$index_2 = 0, $$length = each_array_2.length; $$index_2 < $$length; $$index_2++) {
-					let group = each_array_2[$$index_2];
+				const each_array_3 = ensure_array_like(skills);
+				for (let $$index_3 = 0, $$length = each_array_3.length; $$index_3 < $$length; $$index_3++) {
+					let group = each_array_3[$$index_3];
 					SkillGroup($$renderer, { group });
 				}
 				$$renderer.push(`<!--]--></div>`);
@@ -822,26 +963,27 @@ function _page($$renderer, $$props) {
 		});
 		$$renderer.push(`<!----> `);
 		Section($$renderer, {
-			id: "open-source",
-			title: "Open source & practice",
-			subtitle: "Side projects, katas and the odd blog post",
+			id: "projects",
+			title: "Projects & writing",
 			children: ($$renderer) => {
 				$$renderer.push(`<div class="link-grid svelte-1uha8ag"><!--[-->`);
-				const each_array_3 = ensure_array_like(practiceLinks);
-				for (let $$index_3 = 0, $$length = each_array_3.length; $$index_3 < $$length; $$index_3++) {
-					let link = each_array_3[$$index_3];
+				const each_array_4 = ensure_array_like(practiceLinks);
+				for (let $$index_4 = 0, $$length = each_array_4.length; $$index_4 < $$length; $$index_4++) {
+					let link = each_array_4[$$index_4];
 					LinkCard($$renderer, { link });
 				}
 				$$renderer.push(`<!--]--></div>`);
 			},
 			$$slots: { default: true }
 		});
-		$$renderer.push(`<!----> <section class="contact-section svelte-1uha8ag" aria-labelledby="contact-heading"><div class="contact-inner svelte-1uha8ag"><div class="contact-text svelte-1uha8ag"><h2 id="contact-heading" class="svelte-1uha8ag">Let's talk</h2> <p class="svelte-1uha8ag">Happy to talk about frontend performance, accessibility, or whatever you're building. I'm
-						in Dhaka and work with teams across most time zones.</p></div> <div class="contact-actions svelte-1uha8ag"><a${attr("href", `mailto:${identity.email}`)} class="btn-filled svelte-1uha8ag">`);
+		$$renderer.push(`<!----> <section class="contact-section svelte-1uha8ag" aria-labelledby="contact-heading"><div class="contact-inner svelte-1uha8ag"><div class="contact-text svelte-1uha8ag"><h2 id="contact-heading" class="svelte-1uha8ag">Contact</h2> <p class="svelte-1uha8ag">Open to software engineering roles in frontend, full-stack, and AI-enabled product
+						development.</p></div> <div class="contact-actions svelte-1uha8ag"><a${attr("href", `mailto:${identity.email}`)} class="btn-filled svelte-1uha8ag">`);
 		Mail($$renderer, { size: 15 });
 		$$renderer.push(`<!----> Email</a> <a${attr("href", identity.linkedin)} target="_blank" rel="noreferrer" class="btn-outlined svelte-1uha8ag">`);
 		Brand_linkedin($$renderer, { size: 15 });
-		$$renderer.push(`<!----> LinkedIn</a></div></div></section></div></main> `);
+		$$renderer.push(`<!----> LinkedIn</a> <a${attr("href", identity.github)} target="_blank" rel="noreferrer" class="btn-outlined svelte-1uha8ag">`);
+		Brand_github($$renderer, { size: 15 });
+		$$renderer.push(`<!----> GitHub</a></div></div></section></div></main> `);
 		Footer($$renderer, {});
 		$$renderer.push(`<!---->`);
 	});

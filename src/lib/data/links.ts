@@ -15,24 +15,18 @@ export const profileLinks = [
 
 export const practiceLinks: LinkCard[] = [
 	{
-		title: 'Fincore',
-		description: "A banking API I'm building to get the backend fundamentals down properly. Accounts, ledgers, transfers.",
+		title: 'Fincore API',
+		description:
+			'A backend learning project focused on banking concepts such as accounts, ledgers, and transfers.',
 		url: 'https://github.com/RakibRahman/fincore-api',
-		cta: 'View on GitHub →',
+		cta: 'View source →',
 		iconKey: 'building-bank'
 	},
 	{
-		title: 'Codewars',
-		description: "Katas in JavaScript and TypeScript. A cheap way to stay sharp on algorithms when the day job is mostly UI.",
-		url: 'https://www.codewars.com/users/RakibRahman',
-		cta: 'View profile →',
-		iconKey: 'terminal-2'
-	},
-	{
-		title: 'Writing on dev.to',
-		description: "Notes on JavaScript fundamentals, React patterns and SOLID, usually written up after I've had to explain something twice.",
+		title: 'Technical writing',
+		description: 'Notes on JavaScript fundamentals, React patterns, and software design principles.',
 		url: 'https://dev.to/rakibrahman',
-		cta: 'Read articles →',
+		cta: 'Read on dev.to →',
 		iconKey: 'article'
 	}
 ];

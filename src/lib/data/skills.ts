@@ -6,18 +6,49 @@ export type SkillGroup = {
 export const skills: SkillGroup[] = [
 	{
 		label: 'Frontend',
-		items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'HTML', 'CSS', 'Accessibility']
+		items: [
+			'TypeScript',
+			'JavaScript',
+			'React',
+			'Next.js',
+			'Vite',
+			'Zustand',
+			'React Query',
+			'Redux Toolkit',
+			'Highcharts',
+			'Konva',
+			'Tailwind CSS',
+			'Sass'
+		]
 	},
 	{
-		label: 'State and data',
-		items: ['Redux Toolkit', 'Zustand', 'React Query', 'REST']
+		label: 'Backend & data',
+		items: [
+			'Kotlin',
+			'Micronaut',
+			'PostgreSQL',
+			'SQL',
+			'jOOQ',
+			'gRPC/Protobuf',
+			'Node.js',
+			'REST APIs',
+			'Go (foundational)'
+		]
 	},
 	{
-		label: 'Backend',
-		items: ['Kotlin', 'Micronaut', 'Node.js', 'Express', 'PostgreSQL', 'SQL']
+		label: 'AI product engineering',
+		items: ['LLM integration', 'Prompt design', 'Multi-stage workflows', 'Claude Code', 'Codex']
 	},
 	{
-		label: 'Styling, testing, and tools',
-		items: ['Tailwind CSS', 'Sass', 'Chakra UI', 'Jest', 'RTL', 'Turborepo', 'Git', 'GitHub', 'GitLab', 'Claude Code', 'Codex']
+		label: 'Quality & tooling',
+		items: [
+			'Jest',
+			'React Testing Library',
+			'Accessibility',
+			'Performance profiling',
+			'Git',
+			'Docker',
+			'CI/CD'
+		]
 	}
 ];

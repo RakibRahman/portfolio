@@ -5,7 +5,9 @@
 		IconLayoutBoard,
 		IconDragDrop,
 		IconShoppingCart,
-		IconReportAnalytics
+		IconReportAnalytics,
+		IconTarget,
+		IconSparkles
 	} from '@tabler/icons-svelte';
 
 	let { item }: { item: WorkCase } = $props();
@@ -14,7 +16,9 @@
 		'layout-board': IconLayoutBoard,
 		'drag-drop': IconDragDrop,
 		'shopping-cart': IconShoppingCart,
-		'report-analytics': IconReportAnalytics
+		'report-analytics': IconReportAnalytics,
+		target: IconTarget,
+		sparkles: IconSparkles
 	};
 
 	const Icon = $derived(iconMap[item.iconKey] ?? IconLayoutBoard);
@@ -36,6 +40,9 @@
 	{/each}
 
 	{#if item.metrics}
+		{#if item.metricsHeading}
+			<h4 class="metrics-heading">{item.metricsHeading}</h4>
+		{/if}
 		<div class="metrics-grid">
 			{#each item.metrics as m}
 				<div class="metric">
@@ -110,6 +117,14 @@
 		line-height: 1.65;
 		color: var(--color-text-muted);
 		text-wrap: pretty;
+	}
+	.metrics-heading {
+		margin: 4px 0 -6px;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-subtle);
 	}
 	.metrics-grid {
 		display: grid;

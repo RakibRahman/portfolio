@@ -7,10 +7,10 @@ function __memo(fn) {
 return {
 	appDir: "_app",
 	appPath: "_app",
-	assets: new Set(["images/portrait.jpg"]),
-	mimeTypes: {".jpg":"image/jpeg"},
+	assets: new Set(["images/portrait.jpg","resume.pdf"]),
+	mimeTypes: {".jpg":"image/jpeg",".pdf":"application/pdf"},
 	_: {
-		client: {start:"_app/immutable/entry/start.CjvOzNAf.js",app:"_app/immutable/entry/app.BWRR41Gj.js",imports:["_app/immutable/entry/start.CjvOzNAf.js","_app/immutable/chunks/BBsAv2fa.js","_app/immutable/chunks/BQhkSl6N.js","_app/immutable/entry/app.BWRR41Gj.js","_app/immutable/chunks/BQhkSl6N.js","_app/immutable/chunks/xihTtKlq.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+		client: {start:"_app/immutable/entry/start.D7L6xl3l.js",app:"_app/immutable/entry/app.B3MusNWl.js",imports:["_app/immutable/entry/start.D7L6xl3l.js","_app/immutable/chunks/CriR5KmX.js","_app/immutable/chunks/BQhkSl6N.js","_app/immutable/entry/app.B3MusNWl.js","_app/immutable/chunks/BQhkSl6N.js","_app/immutable/chunks/xihTtKlq.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 		nodes: [
 			__memo(() => import('./nodes/0.js')),
 			__memo(() => import('./nodes/1.js')),

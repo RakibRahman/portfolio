@@ -38,6 +38,6 @@ declare module "$app/types" {
 		};
 		Pathname(): "/";
 		ResolvedPathname(): `${"" | `/${string}`}${ReturnType<AppTypes['Pathname']>}`;
-		Asset(): "/images/portrait.jpg" | string & {};
+		Asset(): "/images/portrait.jpg" | "/resume.pdf" | string & {};
 	}
 }

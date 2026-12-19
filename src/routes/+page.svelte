@@ -7,9 +7,9 @@
 	import SkillGroup from '$lib/components/SkillGroup.svelte';
 	import LinkCard from '$lib/components/LinkCard.svelte';
 	import Footer from '$lib/components/Footer.svelte';
-	import { IconMail, IconBrandLinkedin } from '@tabler/icons-svelte';
+	import { IconMail, IconBrandLinkedin, IconBrandGithub } from '@tabler/icons-svelte';
 	import { experience } from '$lib/data/experience';
-	import { work } from '$lib/data/work';
+	import { work, earlierWork } from '$lib/data/work';
 	import { skills } from '$lib/data/skills';
 	import { practiceLinks } from '$lib/data/links';
 	import { identity } from '$lib/data/identity';
@@ -27,15 +27,36 @@
 			{/each}
 		</Section>
 
-		<Section id="work" title="Selected work" subtitle="Four projects and what I actually did on them">
+		<Section id="work" title="Selected work" subtitle="What I built and the impact it had">
 			<div class="case-grid">
 				{#each work as item}
 					<CaseCard {item} />
 				{/each}
 			</div>
+
+			<div class="earlier-work">
+				<h3>Earlier work</h3>
+				<ul>
+					{#each earlierWork as item}
+						<li>
+							<div class="earlier-head">
+								<span class="earlier-title">
+									{#if item.link}
+										<a href={item.link} target="_blank" rel="noreferrer">{item.title}</a>
+									{:else}
+										{item.title}
+									{/if}
+								</span>
+								<span class="earlier-subtitle">{item.subtitle}</span>
+							</div>
+							<p>{item.description}</p>
+						</li>
+					{/each}
+				</ul>
+			</div>
 		</Section>
 
-		<Section id="skills" title="Skills" subtitle="Strongest on the frontend, catching up on the rest">
+		<Section id="skills" title="Technical skills">
 			<div class="skills-grid">
 				{#each skills as group}
 					<SkillGroup {group} />
@@ -43,11 +64,7 @@
 			</div>
 		</Section>
 
-		<Section
-			id="open-source"
-			title="Open source &amp; practice"
-			subtitle="Side projects, katas and the odd blog post"
-		>
+		<Section id="projects" title="Projects &amp; writing">
 			<div class="link-grid">
 				{#each practiceLinks as link}
 					<LinkCard {link} />
@@ -58,10 +75,10 @@
 		<section class="contact-section" aria-labelledby="contact-heading">
 			<div class="contact-inner">
 				<div class="contact-text">
-					<h2 id="contact-heading">Let's talk</h2>
+					<h2 id="contact-heading">Contact</h2>
 					<p>
-						Happy to talk about frontend performance, accessibility, or whatever you're building. I'm
-						in Dhaka and work with teams across most time zones.
+						Open to software engineering roles in frontend, full-stack, and AI-enabled product
+						development.
 					</p>
 				</div>
 				<div class="contact-actions">
@@ -72,6 +89,10 @@
 					<a href={identity.linkedin} target="_blank" rel="noreferrer" class="btn-outlined">
 						<IconBrandLinkedin size={15} />
 						LinkedIn
+					</a>
+					<a href={identity.github} target="_blank" rel="noreferrer" class="btn-outlined">
+						<IconBrandGithub size={15} />
+						GitHub
 					</a>
 				</div>
 			</div>
@@ -97,8 +118,54 @@
 	}
 	.link-grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 14px;
+	}
+	.earlier-work {
+		margin-top: 28px;
+	}
+	.earlier-work h3 {
+		margin: 0 0 4px;
+		font-size: 15px;
+		font-weight: 600;
+	}
+	.earlier-work ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.earlier-work li {
+		display: grid;
+		grid-template-columns: 240px minmax(0, 1fr);
+		gap: 24px;
+		padding: 14px 0;
+		border-bottom: 0.5px solid var(--color-border);
+	}
+	.earlier-work li:last-child {
+		border-bottom: none;
+	}
+	.earlier-head {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.earlier-title {
+		font-size: 13px;
+		font-weight: 600;
+	}
+	.earlier-title a {
+		color: var(--color-accent);
+		text-decoration: none;
+	}
+	.earlier-subtitle {
+		font-size: 12px;
+		color: var(--color-text-subtle);
+	}
+	.earlier-work p {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.65;
+		color: var(--color-text-muted);
 	}
 	.contact-section {
 		padding-bottom: 96px;
@@ -172,6 +239,10 @@
 		}
 	}
 	@media (max-width: 768px) {
+		.earlier-work li {
+			grid-template-columns: 1fr;
+			gap: 6px;
+		}
 		.contact-inner {
 			padding: 24px;
 			flex-direction: column;
