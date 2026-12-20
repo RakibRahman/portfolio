@@ -20,7 +20,7 @@ export type WorkCase = ProjectContent & {
 
 export const work: WorkCase[] = [
 	{
-		title: 'Reporting V2',
+		title: 'Reporting',
 		company: 'IdeaScale',
 		description:
 			'An application that lets customers build, customize and explore reports from their workspace data.',
@@ -51,7 +51,7 @@ export const work: WorkCase[] = [
 		subsection: {
 			title: 'AI Outcomes Setup',
 			description:
-				'An AI-assisted workflow within Outcomes that reduces the need for customers to manually review large collections of ideas to define themes and outcomes.',
+				'An AI-assisted setup workflow that enables administrators to analyze existing workspace ideas and generate themes and outcomes before enabling the Outcomes application, reducing the need for manual analysis and setup.',
 			points: [
 				'Designed the interface and built a five-stage workflow that analyzes workspace ideas, extracts topics and generates themes and outcomes.',
 				'Used two LLMs, one for idea analysis and one for generation. Implemented chunking, adaptive chunk splitting, retries and lease-based recovery to handle large datasets and interrupted processing.',

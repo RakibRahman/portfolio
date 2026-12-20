@@ -15,7 +15,7 @@ export const experience: ExperienceEntry[] = [
 		dates: 'February 2024 – Present',
 		location: 'Dhaka, Bangladesh',
 		description:
-			'Frontend and backend work on Reporting V2, Outcomes and Whiteboard (see Selected work), across React applications and Kotlin APIs. Also contributed to the shared design system.',
+			'Frontend and backend work on Reporting, Outcomes and Whiteboard (see Selected work), across React applications and Kotlin APIs. Also contributed to the shared design system.',
 		tags: ['React', 'TypeScript', 'Kotlin', 'PostgreSQL', 'LLM integration']
 	},
 	{
