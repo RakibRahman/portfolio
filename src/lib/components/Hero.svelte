@@ -21,9 +21,10 @@
 			<p class="role">{identity.role}</p>
 		</div>
 		<p class="summary">
-			I build data-intensive web applications and AI-powered workflows, combining five years of
-			React/TypeScript product development with backend contributions in Kotlin and PostgreSQL. My
-			work spans analytics platforms, business impact tracking, and collaborative canvases.
+			I build data-intensive React and TypeScript applications, with five years of product
+			experience, backend development in Kotlin and PostgreSQL, and end-to-end delivery of
+			LLM-powered features. My work spans analytics platforms, business impact tracking, and
+			collaborative canvases.
 		</p>
 		<div class="profile-links">
 			<a href="#work" class="link-filled">

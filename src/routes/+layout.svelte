@@ -6,7 +6,7 @@
 
 	const title = 'Md. Rakibur Rahman Talukder — Software engineer';
 	const description =
-		'Software engineer with a frontend focus, building thoughtful product experiences. Based in Dhaka, Bangladesh.';
+		'Software engineer building data-intensive React and TypeScript applications, with Kotlin/PostgreSQL backend work and LLM-powered features. Based in Dhaka, Bangladesh.';
 </script>
 
 <svelte:head>

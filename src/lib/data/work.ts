@@ -25,7 +25,7 @@ export const work: WorkCase[] = [
 		iconKey: 'report-analytics',
 		narrative: [
 			'Owned feature development across the report builder, chart rendering, filtering, and data accuracy. Delivered Historical Snapshot, Journey, and Stage History reports with interactive drill-downs, custom-field grouping, and configurable filters.',
-			'Reworked the reporting architecture around a chart-type registry and modular configuration handlers. Centralized API error handling, improved caching, and resolved backend filtering and SQL issues.',
+			'Reworked the reporting architecture around a chart-type registry, so a new chart type can be added in one file, and modular configuration handlers. Centralized API error handling, improved caching, and resolved backend filtering and SQL issues.',
 			'Built an internal feature-usage dashboard tracking datasets, filters, report types, and chart types. Authored the technical specification for AI Insights and guided backend implementation of AI-generated summaries, trends, and patterns to help users understand reports at a glance.'
 		],
 		metricsHeading: 'Engineering impact',
@@ -54,12 +54,12 @@ export const work: WorkCase[] = [
 		iconKey: 'sparkles',
 		narrative: [
 			'Customers previously had to read through their ideas and define themes and outcomes by hand, which is slow on large workspaces. I designed the UI and built a five-stage workflow that does this automatically, turning workspace ideas into topics, themes, and business outcomes.',
-			'The pipeline uses two LLMs: Nova Pro for idea analysis and a separate model for generating themes and outcomes. Lease guards, retries, and adaptive chunk splitting keep it reliable on large datasets.'
+			'The pipeline uses two models: one analyzes ideas and extracts topics, the other generates themes and outcomes. Lease-based recovery, retries, and adaptive chunking keep it reliable on large datasets.'
 		],
-		metricsHeading: 'Results from a single run',
+		metricsHeading: 'Product impact',
 		metrics: [
-			{ value: '5,700 → 40', label: 'Ideas distilled into business outcomes, plus ~20 themes' },
-			{ value: '~$2', label: 'AI cost per run (under $0.001 per idea)' }
+			{ value: '5,700 → 40', label: 'Ideas distilled into outcomes (plus ~20 themes) in one run' },
+			{ value: 'Manual → automated', label: 'Theme and outcome setup for large workspaces' }
 		],
 		tech: ['React', 'TypeScript', 'LLM integration', 'Multi-stage workflows', 'Prompt design']
 	},
@@ -69,7 +69,7 @@ export const work: WorkCase[] = [
 		iconKey: 'layout-board',
 		narrative: [
 			'Rebuilt the canvas frontend in React and TypeScript, implementing shape editing, connectors, multi-selection, snapping, and a drag-and-drop task manager. Designed state management and server-cache handling with Zustand and React Query.',
-			'Profiled and optimized interactions on large boards, improved drag and selection responsiveness, and reduced the bundle size through code splitting and lazy loading. Passed IBM accessibility checks.'
+			'Profiled and optimized canvas event handlers on large boards, improved drag and selection responsiveness, and reduced the bundle size through code splitting and lazy loading. Passed IBM accessibility checks.'
 		],
 		metricsHeading: 'Engineering impact',
 		metrics: [
@@ -90,7 +90,7 @@ export const earlierWork: EarlierWork[] = [
 	{
 		title: 'Gift Your Town',
 		subtitle: 'E-commerce',
-		description: 'Migrated the React storefront to Next.js and integrated more than 20 REST APIs.',
+		description: 'Migrated the React storefront to Next.js for SEO and integrated more than 20 REST APIs.',
 		link: 'https://giftyourtown.com'
 	},
 	{

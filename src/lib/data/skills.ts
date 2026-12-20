@@ -13,9 +13,10 @@ export const skills: SkillGroup[] = [
 			'Next.js',
 			'Vite',
 			'Zustand',
-			'React Query',
+			'TanStack Query',
 			'Redux Toolkit',
 			'Highcharts',
+			'Data visualization',
 			'Konva',
 			'Tailwind CSS',
 			'Sass'
@@ -46,6 +47,7 @@ export const skills: SkillGroup[] = [
 			'React Testing Library',
 			'Accessibility',
 			'Performance profiling',
+			'PostHog',
 			'Git',
 			'Docker',
 			'CI/CD'

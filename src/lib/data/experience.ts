@@ -14,7 +14,7 @@ export const experience: ExperienceEntry[] = [
 		dates: 'February 2024 – Present',
 		location: 'Dhaka, Bangladesh',
 		description:
-			'Owned the end-to-end development of most Reporting V2 and Outcomes features, from requirements and technical planning through implementation and delivery. Contributed to frontend architecture, backend APIs, AI integration, performance optimization, and data accuracy. Previously worked extensively on the collaborative Whiteboard platform.',
+			'Owned the end-to-end development of most Reporting V2 and Outcomes features, from requirements and technical planning through implementation and delivery. Contributed to frontend architecture, backend APIs, AI integration, performance optimization, and data accuracy. Previously worked extensively on the collaborative Whiteboard platform, and contributed to the shared design system.',
 		tags: ['React', 'TypeScript', 'Kotlin', 'PostgreSQL', 'LLM integration']
 	},
 	{
