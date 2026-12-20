@@ -53,13 +53,13 @@ export const work: WorkCase[] = [
 		subtitle: 'AI-powered product workflow · IdeaScale',
 		iconKey: 'sparkles',
 		narrative: [
-			'Designed the UI and built a five-stage workflow that transforms workspace ideas into topics, themes, and business outcomes. The workflow uses two LLMs: Nova Pro for idea analysis and a separate model for generating themes and outcomes. Lease guards, retries, chunking, and chunk splitting support processing larger datasets.'
+			'Customers previously had to read through their ideas and define themes and outcomes by hand, which is slow on large workspaces. I designed the UI and built a five-stage workflow that does this automatically, turning workspace ideas into topics, themes, and business outcomes.',
+			'The pipeline uses two LLMs: Nova Pro for idea analysis and a separate model for generating themes and outcomes. Lease guards, retries, and adaptive chunk splitting keep it reliable on large datasets.'
 		],
-		metricsHeading: 'Results from a test run',
+		metricsHeading: 'Results from a single run',
 		metrics: [
-			{ value: '~5,700', label: 'Workspace ideas analyzed' },
-			{ value: '~20 / ~40', label: 'Themes / outcomes generated' },
-			{ value: '~$2', label: 'AI cost' }
+			{ value: '5,700 → 40', label: 'Ideas distilled into business outcomes, plus ~20 themes' },
+			{ value: '~$2', label: 'AI cost per run (under $0.001 per idea)' }
 		],
 		tech: ['React', 'TypeScript', 'LLM integration', 'Multi-stage workflows', 'Prompt design']
 	},

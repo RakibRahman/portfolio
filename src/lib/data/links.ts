@@ -6,13 +6,6 @@ export type LinkCard = {
 	iconKey: string;
 };
 
-export const profileLinks = [
-	{ label: 'Email', href: 'mailto:md.rr.talukder@gmail.com' },
-	{ label: 'GitHub', href: 'https://github.com/RakibRahman' },
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/md-rakibur-rahman-talukder-04666519a/' },
-	{ label: 'Dev.to', href: 'https://dev.to/rakibrahman' }
-];
-
 export const practiceLinks: LinkCard[] = [
 	{
 		title: 'Fincore API',
