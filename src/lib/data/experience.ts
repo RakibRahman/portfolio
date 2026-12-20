@@ -4,6 +4,7 @@ export type ExperienceEntry = {
 	dates: string;
 	location: string;
 	description: string;
+	links?: { label: string; url: string }[];
 	tags: string[];
 };
 
@@ -14,7 +15,7 @@ export const experience: ExperienceEntry[] = [
 		dates: 'February 2024 – Present',
 		location: 'Dhaka, Bangladesh',
 		description:
-			'Owned the end-to-end development of most Reporting V2 and Outcomes features, from requirements and technical planning through implementation and delivery. Contributed to frontend architecture, backend APIs, AI integration, performance optimization, and data accuracy. Previously worked extensively on the collaborative Whiteboard platform, and contributed to the shared design system.',
+			'Frontend and backend work on Reporting V2, Outcomes and Whiteboard (see Selected work), across React applications and Kotlin APIs. Also contributed to the shared design system.',
 		tags: ['React', 'TypeScript', 'Kotlin', 'PostgreSQL', 'LLM integration']
 	},
 	{
@@ -23,7 +24,8 @@ export const experience: ExperienceEntry[] = [
 		dates: 'December 2021 – January 2024',
 		location: 'Dhaka, Bangladesh',
 		description:
-			'Developed a no-code website builder, migrated an e-commerce storefront to Next.js, and built analytics dashboards for an internal ticket management system.',
+			'Developed a no-code website builder at Prolific Cloud, migrated the Gift Your Town storefront to Next.js, and built analytics dashboards for an internal ticket management system.',
+		links: [{ label: 'Gift Your Town', url: 'https://giftyourtown.com' }],
 		tags: ['React', 'Next.js', 'Redux Toolkit', 'Jest · RTL']
 	}
 ];

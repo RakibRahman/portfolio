@@ -1,102 +1,78 @@
-export type Metric = { value: string; label: string };
+export type Result = { label: string; value: string };
 
-export type WorkCase = {
+export type ProjectContent = {
 	title: string;
-	subtitle: string;
-	iconKey: string;
-	narrative: string[];
-	metricsHeading?: string;
-	metrics?: Metric[];
+	/** One plain-language sentence explaining what the product is. */
+	description: string;
+	/** My own contributions, 2–4 short points. */
+	points: string[];
+	/** Optional context line shown above the results, e.g. how they were measured. */
+	resultsNote?: string;
+	results?: Result[];
 	tech: string[];
-	link?: string;
 };
 
-export type EarlierWork = {
-	title: string;
-	subtitle: string;
-	description: string;
-	link?: string;
+export type WorkCase = ProjectContent & {
+	company: string;
+	/** A distinct workflow within the same product, shown as a nested subsection. */
+	subsection?: ProjectContent;
 };
 
 export const work: WorkCase[] = [
 	{
 		title: 'Reporting V2',
-		subtitle: 'Self-service analytics · IdeaScale',
-		iconKey: 'report-analytics',
-		narrative: [
-			'Owned feature development across the report builder, chart rendering, filtering, and data accuracy. Delivered Historical Snapshot, Journey, and Stage History reports with interactive drill-downs, custom-field grouping, and configurable filters.',
-			'Reworked the reporting architecture around a chart-type registry, so a new chart type can be added in one file, and modular configuration handlers. Centralized API error handling, improved caching, and resolved backend filtering and SQL issues.',
-			'Built an internal feature-usage dashboard tracking datasets, filters, report types, and chart types. Authored the technical specification for AI Insights and guided backend implementation of AI-generated summaries, trends, and patterns to help users understand reports at a glance.'
+		company: 'IdeaScale',
+		description:
+			'An application that lets customers build, customize and explore reports from their workspace data.',
+		points: [
+			'Developed reporting features from requirements and technical planning through delivery, including historical trend and idea lifecycle reports with configurable grouping, filters, charts and interactive drill-downs.',
+			'Refactored the reporting architecture around a chart-type registry, so a new chart type can be added in one file. Fixed filter and query logic issues in Kotlin, jOOQ and PostgreSQL, and added database-backed regression tests.',
+			'Built an internal usage dashboard showing which datasets, filters, report types and chart types are used.',
+			'Wrote the technical specification for AI-generated report summaries, trends and patterns, and guided the backend implementation.'
 		],
-		metricsHeading: 'Engineering impact',
-		metrics: [
-			{ value: '21.2s → 3.5s', label: 'Local build time' },
-			{ value: '59.8s → 6.5s', label: 'CI/CD build time' },
-			{ value: '1 MB → 48 KB', label: 'Initial JavaScript chunk (gzip)' },
-			{ value: '15+', label: 'Filter logic issues resolved, with database-backed regression tests' }
+		resultsNote: 'After upgrading Vite and reworking the build configuration:',
+		results: [
+			{ label: 'Initial JavaScript chunk (gzip)', value: '1 MB → 48 KB' },
+			{ label: 'CI build time', value: '59.8s → 6.5s' }
 		],
 		tech: ['React', 'TypeScript', 'Vite', 'Highcharts', 'Kotlin', 'jOOQ', 'PostgreSQL']
 	},
 	{
 		title: 'Outcomes',
-		subtitle: 'Business impact management · IdeaScale',
-		iconKey: 'target',
-		narrative: [
-			'Led the frontend and backend redesign of Themes and Outcomes, bringing them into one experience with hierarchical navigation, URL-based state, and consistent filtering across card and table views.',
-			'Expanded outcome lifecycle management with qualitative outcomes, drafts, check-ins, automatic metric units, and fiscal-year support. Extended gRPC APIs with description search, status counts, and database-backed pagination. Integrated shared Outcomes components across five or more platform applications.',
-			'Designed production system prompts for AI-assisted outcome writing.'
-		],
-		tech: ['React', 'TypeScript', 'React Query', 'Kotlin', 'gRPC', 'PostgreSQL']
-	},
-	{
-		title: 'AI Outcomes Setup',
-		subtitle: 'AI-powered product workflow · IdeaScale',
-		iconKey: 'sparkles',
-		narrative: [
-			'Customers previously had to read through their ideas and define themes and outcomes by hand, which is slow on large workspaces. I designed the UI and built a five-stage workflow that does this automatically, turning workspace ideas into topics, themes, and business outcomes.',
-			'The pipeline uses two models: one analyzes ideas and extracts topics, the other generates themes and outcomes. Lease-based recovery, retries, and adaptive chunking keep it reliable on large datasets.'
-		],
-		metricsHeading: 'Product impact',
-		metrics: [
-			{ value: '5,700 → 40', label: 'Ideas distilled into outcomes (plus ~20 themes) in one run' },
-			{ value: 'Manual → automated', label: 'Theme and outcome setup for large workspaces' }
-		],
-		tech: ['React', 'TypeScript', 'LLM integration', 'Multi-stage workflows', 'Prompt design']
-	},
-	{
-		title: 'IdeaScale Whiteboard',
-		subtitle: 'Collaborative canvas · IdeaScale',
-		iconKey: 'layout-board',
-		narrative: [
-			'Rebuilt the canvas frontend in React and TypeScript, implementing shape editing, connectors, multi-selection, snapping, and a drag-and-drop task manager. Designed state management and server-cache handling with Zustand and React Query.',
-			'Profiled and optimized canvas event handlers on large boards, improved drag and selection responsiveness, and reduced the bundle size through code splitting and lazy loading. Passed IBM accessibility checks.'
-		],
-		metricsHeading: 'Engineering impact',
-		metrics: [
-			{ value: '8s → 0.5s', label: 'Shape-selection time on boards with 3,500+ shapes' },
-			{ value: '3.9 MB → 1 MB', label: 'Bundle size (74% reduction)' }
-		],
-		tech: ['React', 'TypeScript', 'Konva', 'Zustand', 'React Query', 'Performance profiling']
-	}
-];
-
-export const earlierWork: EarlierWork[] = [
-	{
-		title: 'Prolific Cloud',
-		subtitle: 'No-code website builder',
+		company: 'IdeaScale',
 		description:
-			'Built six or more reusable, configurable editor components and improved complex drag-and-drop state handling with Redux.'
+			'An application for organizing ideas into strategic themes, tracking outcomes and monitoring progress.',
+		points: [
+			'Developed the redesign of Themes and Outcomes across frontend and backend, bringing them into one experience with hierarchical navigation, URL-based state and consistent filters across card and table views.',
+			'Expanded outcome management and progress tracking with qualitative outcomes, drafts, check-ins, metric units and fiscal-year support.',
+			'Extended Kotlin/gRPC APIs with search, status counts and database pagination, and integrated reusable Outcomes components across 5+ platform applications.'
+		],
+		tech: ['React', 'TypeScript', 'TanStack Query', 'Kotlin', 'gRPC', 'PostgreSQL'],
+		subsection: {
+			title: 'AI Outcomes Setup',
+			description:
+				'An AI-assisted workflow within Outcomes that reduces the need for customers to manually review large collections of ideas to define themes and outcomes.',
+			points: [
+				'Designed the interface and built a five-stage workflow that analyzes workspace ideas, extracts topics and generates themes and outcomes.',
+				'Used two LLMs, one for idea analysis and one for generation. Implemented chunking, adaptive chunk splitting, retries and lease-based recovery to handle large datasets and interrupted processing.',
+				'In a test with about 5,700 ideas, the workflow produced about 20 themes and 40 outcomes.'
+			],
+			tech: ['React', 'TypeScript', 'LLM integration', 'Background workflows', 'Prompt design']
+		}
 	},
 	{
-		title: 'Gift Your Town',
-		subtitle: 'E-commerce',
-		description: 'Migrated the React storefront to Next.js for SEO and integrated more than 20 REST APIs.',
-		link: 'https://giftyourtown.com'
-	},
-	{
-		title: 'Ticket management system',
-		subtitle: 'Internal analytics',
-		description:
-			'Built a dashboard with four chart types, reduced API calls by approximately 10% using React Query, and added Jest and React Testing Library tests.'
+		title: 'Whiteboard',
+		company: 'IdeaScale',
+		description: 'A collaborative canvas for visual planning and organizing ideas.',
+		points: [
+			'Rebuilt the canvas frontend in React and TypeScript, developing shape editing, connectors, multi-selection, snapping and a drag-and-drop task manager.',
+			'Profiled canvas interactions on large boards and optimized selection and event handling. Reduced bundle size with code splitting and lazy loading.',
+			'Worked on state management with Zustand, server-cache handling with TanStack Query, and accessibility, passing IBM accessibility checks.'
+		],
+		results: [
+			{ label: 'Shape-selection time on boards with 3,500+ shapes', value: '8s → 0.5s' },
+			{ label: 'Bundle size', value: '3.9 MB → 1 MB' }
+		],
+		tech: ['React', 'TypeScript', 'Konva', 'Zustand', 'TanStack Query']
 	}
 ];

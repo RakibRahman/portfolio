@@ -14,6 +14,14 @@
 	<div class="details">
 		<span class="title">{item.title}</span>
 		<p>{item.description}</p>
+		{#if item.links?.length}
+			<p class="links">
+				{#each item.links as link, i}
+					{#if i > 0}<span aria-hidden="true"> · </span>{/if}
+					<a href={link.url} target="_blank" rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
+				{/each}
+			</p>
+		{/if}
 		<div class="tags">
 			{#each item.tags as tag}
 				<Tag label={tag} />
@@ -63,6 +71,17 @@
 		color: var(--color-text-muted);
 		max-width: 62ch;
 		text-wrap: pretty;
+	}
+	.details p.links {
+		font-size: 13px;
+		margin-top: -4px;
+	}
+	.links a {
+		color: var(--color-accent);
+		text-decoration: none;
+	}
+	.links a:hover {
+		text-decoration: underline;
 	}
 	.tags {
 		display: flex;

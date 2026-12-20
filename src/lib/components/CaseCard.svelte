@@ -1,68 +1,56 @@
 <script lang="ts">
-	import type { WorkCase } from '$lib/data/work';
+	import type { WorkCase, ProjectContent } from '$lib/data/work';
 	import Tag from '$lib/components/Tag.svelte';
-	import {
-		IconLayoutBoard,
-		IconDragDrop,
-		IconShoppingCart,
-		IconReportAnalytics,
-		IconTarget,
-		IconSparkles
-	} from '@tabler/icons-svelte';
 
 	let { item }: { item: WorkCase } = $props();
-
-	const iconMap: Record<string, typeof IconLayoutBoard> = {
-		'layout-board': IconLayoutBoard,
-		'drag-drop': IconDragDrop,
-		'shopping-cart': IconShoppingCart,
-		'report-analytics': IconReportAnalytics,
-		target: IconTarget,
-		sparkles: IconSparkles
-	};
-
-	const Icon = $derived(iconMap[item.iconKey] ?? IconLayoutBoard);
 </script>
 
-<article class="case-card">
-	<div class="card-top">
-		<div class="title-block">
-			<h3>{item.title}</h3>
-			<span class="subtitle">{item.subtitle}</span>
-		</div>
-		<span class="icon-badge" aria-hidden="true">
-			<Icon size={17} />
-		</span>
-	</div>
+{#snippet body(content: ProjectContent)}
+	<p class="description">{content.description}</p>
 
-	{#each item.narrative as para}
-		<p>{para}</p>
-	{/each}
+	<ul class="points">
+		{#each content.points as point}
+			<li>{point}</li>
+		{/each}
+	</ul>
 
-	{#if item.metrics}
-		{#if item.metricsHeading}
-			<h4 class="metrics-heading">{item.metricsHeading}</h4>
-		{/if}
-		<div class="metrics-grid">
-			{#each item.metrics as m}
-				<div class="metric">
-					<span class="metric-value">{m.value}</span>
-					<span class="metric-label">{m.label}</span>
-				</div>
-			{/each}
+	{#if content.results?.length}
+		<div class="results">
+			{#if content.resultsNote}
+				<p class="results-note">{content.resultsNote}</p>
+			{/if}
+			<dl>
+				{#each content.results as r}
+					<div class="result">
+						<dt>{r.label}</dt>
+						<dd>{r.value}</dd>
+					</div>
+				{/each}
+			</dl>
 		</div>
 	{/if}
 
-	<div class="card-footer">
-		<div class="tags">
-			{#each item.tech as t}
-				<Tag label={t} />
-			{/each}
-		</div>
-		{#if item.link}
-			<a href={item.link} target="_blank" rel="noreferrer" class="ext-link">View &#8594;</a>
-		{/if}
-	</div>
+	<ul class="tags" aria-label="Technologies">
+		{#each content.tech as t}
+			<li><Tag label={t} /></li>
+		{/each}
+	</ul>
+{/snippet}
+
+<article class="case-card">
+	<header>
+		<h3>{item.title}</h3>
+		<span class="company">{item.company}</span>
+	</header>
+
+	{@render body(item)}
+
+	{#if item.subsection}
+		<section class="subsection" aria-label={item.subsection.title}>
+			<h4>{item.subsection.title}</h4>
+			{@render body(item.subsection)}
+		</section>
+	{/if}
 </article>
 
 <style>
@@ -70,106 +58,112 @@
 		background: var(--color-surface);
 		border: 0.5px solid var(--color-border);
 		border-radius: var(--radius-card);
-		padding: 22px;
+		padding: 28px 32px;
 		display: flex;
 		flex-direction: column;
 		gap: 14px;
-		transition: border-color var(--transition), box-shadow var(--transition);
 	}
-	.case-card:hover {
-		border-color: rgba(0, 0, 0, 0.18);
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-	}
-	.card-top {
+	header {
 		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 12px;
+		align-items: baseline;
+		gap: 10px;
+		flex-wrap: wrap;
 	}
-	.title-block {
-		display: flex;
-		flex-direction: column;
-		gap: 3px;
-	}
-	.case-card h3 {
+	h3 {
 		margin: 0;
-		font-size: 15px;
+		font-size: 17px;
 		font-weight: 600;
+		letter-spacing: -0.005em;
 	}
-	.subtitle {
-		font-size: 12px;
+	.company {
+		font-size: 13px;
 		color: var(--color-text-subtle);
 	}
-	.icon-badge {
-		width: 34px;
-		height: 34px;
-		flex-shrink: 0;
-		border-radius: 8px;
-		background: var(--color-bg-info);
-		color: var(--color-accent);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-	.case-card p {
+	.description {
 		margin: 0;
-		font-size: 13px;
-		line-height: 1.65;
+		font-size: 15px;
+		line-height: 1.6;
+		color: var(--color-text);
+		max-width: 68ch;
+		text-wrap: pretty;
+	}
+	.points {
+		margin: 0;
+		padding-left: 18px;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		max-width: 72ch;
+	}
+	.points li {
+		font-size: 14px;
+		line-height: 1.6;
 		color: var(--color-text-muted);
 		text-wrap: pretty;
 	}
-	.metrics-heading {
-		margin: 4px 0 -6px;
-		font-size: 11px;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+	.points li::marker {
 		color: var(--color-text-subtle);
 	}
-	.metrics-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 8px;
-	}
-	.metric {
-		padding: 10px 12px;
-		border-radius: 8px;
-		background: var(--color-bg);
+	.results {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: 6px;
 	}
-	.metric-value {
-		font-size: 15px;
-		font-weight: 600;
+	.results-note {
+		margin: 0;
+		font-size: 13px;
+		color: var(--color-text-muted);
 	}
-	.metric-label {
-		font-size: 11px;
-		color: var(--color-text-subtle);
-	}
-	.card-footer {
+	dl {
+		margin: 0;
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 8px;
+		flex-direction: column;
+		gap: 4px;
+		max-width: 72ch;
+	}
+	.result {
+		display: flex;
 		flex-wrap: wrap;
-		margin-top: auto;
+		gap: 2px 10px;
+		font-size: 14px;
+		line-height: 1.5;
+	}
+	dt {
+		color: var(--color-text-muted);
+	}
+	dt::after {
+		content: ':';
+	}
+	dd {
+		margin: 0;
+		font-weight: 600;
+		color: var(--color-text);
+		font-variant-numeric: tabular-nums;
 	}
 	.tags {
+		list-style: none;
+		margin: 2px 0 0;
+		padding: 0;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 6px;
 	}
-	.ext-link {
-		font-size: 12px;
-		font-weight: 600;
-		color: var(--color-accent);
-		text-decoration: none;
-		white-space: nowrap;
-		flex-shrink: 0;
-		transition: opacity var(--transition);
+	.subsection {
+		margin-top: 8px;
+		padding-top: 20px;
+		border-top: 0.5px solid var(--color-border);
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
 	}
-	.ext-link:hover {
-		opacity: 0.75;
+	h4 {
+		margin: 0;
+		font-size: 15px;
+		font-weight: 600;
+	}
+	@media (max-width: 640px) {
+		.case-card {
+			padding: 22px 20px;
+		}
 	}
 </style>

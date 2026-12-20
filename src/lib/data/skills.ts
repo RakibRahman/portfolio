@@ -38,7 +38,7 @@ export const skills: SkillGroup[] = [
 	},
 	{
 		label: 'AI product engineering',
-		items: ['LLM integration', 'Prompt design', 'Multi-stage workflows', 'Claude Code', 'Codex']
+		items: ['LLM integration', 'Prompt design', 'Multi-stage workflows']
 	},
 	{
 		label: 'Quality & tooling',
@@ -50,7 +50,9 @@ export const skills: SkillGroup[] = [
 			'PostHog',
 			'Git',
 			'Docker',
-			'CI/CD'
+			'CI/CD',
+			'Claude Code',
+			'Codex'
 		]
 	}
 ];

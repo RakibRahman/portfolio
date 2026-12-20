@@ -9,7 +9,7 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import { IconMail, IconBrandLinkedin, IconBrandGithub } from '@tabler/icons-svelte';
 	import { experience } from '$lib/data/experience';
-	import { work, earlierWork } from '$lib/data/work';
+	import { work } from '$lib/data/work';
 	import { skills } from '$lib/data/skills';
 	import { practiceLinks } from '$lib/data/links';
 	import { identity } from '$lib/data/identity';
@@ -21,38 +21,25 @@
 	<div class="container">
 		<Hero />
 
+		<Section id="work" title="Selected work">
+			<div class="case-list">
+				{#each work as item}
+					<CaseCard {item} />
+				{/each}
+			</div>
+		</Section>
+
 		<Section id="experience" title="Experience" subtitle="2021 — present">
 			{#each experience as item}
 				<RoleRow {item} />
 			{/each}
 		</Section>
 
-		<Section id="work" title="Selected work" subtitle="What I built and the impact it had">
-			<div class="case-grid">
-				{#each work as item}
-					<CaseCard {item} />
+		<Section id="projects" title="Projects &amp; writing">
+			<div class="link-grid">
+				{#each practiceLinks as link}
+					<LinkCard {link} />
 				{/each}
-			</div>
-
-			<div class="earlier-work">
-				<h3>Earlier work</h3>
-				<ul>
-					{#each earlierWork as item}
-						<li>
-							<div class="earlier-head">
-								<span class="earlier-title">
-									{#if item.link}
-										<a href={item.link} target="_blank" rel="noreferrer">{item.title}</a>
-									{:else}
-										{item.title}
-									{/if}
-								</span>
-								<span class="earlier-subtitle">{item.subtitle}</span>
-							</div>
-							<p>{item.description}</p>
-						</li>
-					{/each}
-				</ul>
 			</div>
 		</Section>
 
@@ -64,21 +51,12 @@
 			</div>
 		</Section>
 
-		<Section id="projects" title="Projects &amp; writing">
-			<div class="link-grid">
-				{#each practiceLinks as link}
-					<LinkCard {link} />
-				{/each}
-			</div>
-		</Section>
-
-		<section class="contact-section" aria-labelledby="contact-heading">
+		<section class="contact-section" id="contact" aria-labelledby="contact-heading">
 			<div class="contact-inner">
 				<div class="contact-text">
 					<h2 id="contact-heading">Contact</h2>
 					<p>
-						Open to software engineering roles in frontend, full-stack, and AI-enabled product
-						development.
+						Email is the quickest way to reach me. I'm also on LinkedIn and GitHub.
 					</p>
 				</div>
 				<div class="contact-actions">
@@ -106,10 +84,10 @@
 	main {
 		min-height: 100vh;
 	}
-	.case-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 14px;
+	.case-list {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
 	}
 	.skills-grid {
 		display: grid;
@@ -121,53 +99,8 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 14px;
 	}
-	.earlier-work {
-		margin-top: 28px;
-	}
-	.earlier-work h3 {
-		margin: 0 0 4px;
-		font-size: 15px;
-		font-weight: 600;
-	}
-	.earlier-work ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-	.earlier-work li {
-		display: grid;
-		grid-template-columns: 240px minmax(0, 1fr);
-		gap: 24px;
-		padding: 14px 0;
-		border-bottom: 0.5px solid var(--color-border);
-	}
-	.earlier-work li:last-child {
-		border-bottom: none;
-	}
-	.earlier-head {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-	}
-	.earlier-title {
-		font-size: 13px;
-		font-weight: 600;
-	}
-	.earlier-title a {
-		color: var(--color-accent);
-		text-decoration: none;
-	}
-	.earlier-subtitle {
-		font-size: 12px;
-		color: var(--color-text-subtle);
-	}
-	.earlier-work p {
-		margin: 0;
-		font-size: 13px;
-		line-height: 1.65;
-		color: var(--color-text-muted);
-	}
 	.contact-section {
+		scroll-margin-top: 72px;
 		padding-bottom: 96px;
 	}
 	.contact-inner {
@@ -233,16 +166,11 @@
 		background: var(--color-bg-tertiary);
 	}
 	@media (max-width: 1024px) {
-		.case-grid,
 		.link-grid {
 			grid-template-columns: 1fr;
 		}
 	}
 	@media (max-width: 768px) {
-		.earlier-work li {
-			grid-template-columns: 1fr;
-			gap: 6px;
-		}
 		.contact-inner {
 			padding: 24px;
 			flex-direction: column;

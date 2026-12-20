@@ -1,26 +1,23 @@
 <script lang="ts">
-	import { identity } from '$lib/data/identity';
-	import { IconCode } from '@tabler/icons-svelte';
-
 	const navItems = [
-		{ label: 'Experience', href: '#experience' },
 		{ label: 'Work', href: '#work' },
-		{ label: 'Skills', href: '#skills' },
-		{ label: 'Projects', href: '#projects' }
+		{ label: 'Experience', href: '#experience' },
+		{ label: 'Projects', href: '#projects' },
+		{ label: 'Skills', href: '#skills' }
 	];
 </script>
 
 <header class="site-header">
 	<div class="inner container">
 		<a class="brand" href="#top" aria-label="Back to top">
-			<span class="brand-icon" aria-hidden="true"><IconCode size={15} /></span>
+			<img class="brand-icon" src="/rakib-lettermark.svg" alt="" width="26" height="26" />
 			<span class="brand-name">Rakibur Rahman</span>
 		</a>
 		<nav class="nav" aria-label="Primary navigation">
 			{#each navItems as item}
 				<a href={item.href}>{item.label}</a>
 			{/each}
-			<a class="cta" href={`mailto:${identity.email}`}>Get in touch</a>
+			<a class="cta" href="#contact">Contact</a>
 		</nav>
 	</div>
 </header>
@@ -49,14 +46,10 @@
 		flex-shrink: 0;
 	}
 	.brand-icon {
+		display: block;
 		width: 26px;
 		height: 26px;
-		border-radius: 6px;
-		background: var(--color-accent);
-		color: #fff;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		flex-shrink: 0;
 	}
 	.brand-name {
 		font-size: 15px;

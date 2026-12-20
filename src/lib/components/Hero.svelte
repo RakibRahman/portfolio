@@ -6,11 +6,12 @@
 		IconBrandLinkedin,
 		IconArrowDown,
 		IconDownload,
-		IconPointFilled
+		IconPointFilled,
+		IconMapPin
 	} from '@tabler/icons-svelte';
 </script>
 
-<section class="hero" id="top">
+<section class="hero">
 	<div class="text-wrap">
 		<span class="availability">
 			<IconPointFilled size={13} />
@@ -21,12 +22,15 @@
 			<p class="role">{identity.role}</p>
 		</div>
 		<p class="summary">
-			I build data-intensive React and TypeScript applications, with five years of product
-			experience, backend development in Kotlin and PostgreSQL, and end-to-end delivery of
-			LLM-powered features. My work spans analytics platforms, business impact tracking, and
-			collaborative canvases.
+			I build data-intensive web applications with React and TypeScript. Over the past five
+			years, I've worked on analytics platforms, collaborative applications and AI-powered
+			workflows, contributing across frontend and backend.
 		</p>
-		<div class="profile-links">
+		<p class="location">
+			<IconMapPin size={15} aria-hidden="true" />
+			{identity.location} · Open to remote roles
+		</p>
+		<div class="primary-actions">
 			<a href="#work" class="link-filled">
 				<IconArrowDown size={15} />
 				View work
@@ -35,19 +39,27 @@
 				<IconDownload size={15} />
 				Download CV
 			</a>
-			<a href={`mailto:${identity.email}`} class="link-outlined">
-				<IconMail size={15} />
-				Email
-			</a>
-			<a href={identity.github} target="_blank" rel="noreferrer" class="link-outlined">
-				<IconBrandGithub size={15} />
-				GitHub
-			</a>
-			<a href={identity.linkedin} target="_blank" rel="noreferrer" class="link-outlined">
-				<IconBrandLinkedin size={15} />
-				LinkedIn
-			</a>
 		</div>
+		<ul class="profile-links" aria-label="Contact and profiles">
+			<li>
+				<a href={`mailto:${identity.email}`}>
+					<IconMail size={15} aria-hidden="true" />
+					Email
+				</a>
+			</li>
+			<li>
+				<a href={identity.github} target="_blank" rel="noreferrer">
+					<IconBrandGithub size={15} aria-hidden="true" />
+					GitHub
+				</a>
+			</li>
+			<li>
+				<a href={identity.linkedin} target="_blank" rel="noreferrer">
+					<IconBrandLinkedin size={15} aria-hidden="true" />
+					LinkedIn
+				</a>
+			</li>
+		</ul>
 	</div>
 	<div class="portrait-wrap">
 		<img src="/images/portrait.jpg" alt="Portrait of Md. Rakibur Rahman Talukder" />
@@ -107,11 +119,41 @@
 		max-width: 56ch;
 		text-wrap: pretty;
 	}
-	.profile-links {
+	.location {
+		margin: -6px 0 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 14px;
+		color: var(--color-text-subtle);
+	}
+	.primary-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 8px;
 		padding-top: 4px;
+	}
+	.profile-links {
+		list-style: none;
+		margin: -4px 0 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 18px;
+	}
+	.profile-links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 0;
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--color-text-muted);
+		text-decoration: none;
+		transition: color var(--transition);
+	}
+	.profile-links a:hover {
+		color: var(--color-accent);
 	}
 	.link-filled,
 	.link-outlined {
